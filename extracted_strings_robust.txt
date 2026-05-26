@@ -1,0 +1,1097 @@
+):void 0,d=c!==this.prevTransformTemplateValue;o&&(a||on(this.latestValues)||d)&&(i(this.instance,c),this.shouldResetTransform=!1,this.scheduleRender())}measure(o=!0){const a=this.measurePageBox();let u=this.removeElementScroll(a);return o&&(u=this.removeTransform(u)),Gj(u),{animationId:this.root.animationId,measuredBox:a,layoutBox:u,latestValues:{},source:this.id}}measurePageBox(){var o;const{visualElement:a}=this.options;if(!a)return J();const u=a.measureViewportBox();if(!(((o=this.scroll)===null||o===void 0?void 0:o.wasRoot)||this.path.some(Yj))){const{scroll:d}=this.root;d&&(Kn(u.x,d.offset.x),Kn(u.y,d.offset.y))}return u}removeElementScroll(o){var a;const u=J();if(Fe(u,o),!((a=this.scroll)===null||a===void 0)&&a.wasRoot)return u;for(let c=0;c<this.path.length;c++){const d=this.path[c],{scroll:f,options:h}=d;d!==this.root&&f&&h.layoutScroll&&(f.wasRoot&&Fe(u,o),Kn(u.x,f.offset.x),Kn(u.y,f.offset.y))}return u}applyTransform(o,a=!1){const u=J();Fe(u,o);for(let c=0;c<this.path.length;c++){const d=this.path[c];!a&&d.options.layoutScroll&&d.scroll&&d!==d.root&&Wn(u,{x:-d.scroll.offset.x,y:-d.scroll.offset.y}),on(d.latestValues)&&Wn(u,d.latestValues)}return on(this.latestValues)&&Wn(u,this.latestValues),u}removeTransform(o){const a=J();Fe(a,o);for(let u=0;u<this.path.length;u++){const c=this.path[u];if(!c.instance||!on(c.latestValues))continue;Rl(c.latestValues)&&c.updateSnapshot();const d=J(),f=c.measurePageBox();Fe(d,f),Hf(a,c.latestValues,c.snapshot?c.snapshot.layoutBox:void 0,d)}return on(this.latestValues)&&Hf(a,this.latestValues),a}setTargetDelta(o){this.targetDelta=o,this.root.scheduleUpdateProjection(),this.isProjectionDirty=!0}setOptions(o){this.options={...this.options,...o,crossfade:o.crossfade!==void 0?o.crossfade:!0}}clearMeasurements(){this.scroll=void 0,this.layout=void 0,this.snapshot=void 0,this.prevTransformTemplateValue=void 0,this.targetDelta=void 0,this.target=void 0,this.isLayoutDirty=!1}forceRelativeParentToResolveTarget(){this.relativeParent&&this.relativeParent.resolvedRelativeTargetAt!==ce.timestamp&&this.relativeParent.resolveTargetDelta(!0)}resolveTargetDelta(o=!1){var a;const u=this.getLead();this.isProjectionDirty||(this.isProjectionDirty=u.isProjectionDirty),this.isTransformDirty||(this.isTransformDirty=u.isTransformDirty),this.isSharedProjectionDirty||(this.isSharedProjectionDirty=u.isSharedProjectionDirty);const c=!!this.resumingFrom||this!==u;if(!(o||c&&this.isSharedProjectionDirty||this.isProjectionDirty||!((a=this.parent)===null||a===void 0)&&a.isProjectionDirty||this.attemptToResolveRelativeTarget||this.root.updateBlockedByResize))return;const{layout:f,layoutId:h}=this.options;if(!(!this.layout||!(f||h))){if(this.resolvedRelativeTargetAt=ce.timestamp,!this.targetDelta&&!this.relativeTarget){const v=this.getClosestProjectingParent();v&&v.layout&&this.animationProgress!==1?(this.relativeParent=v,this.forceRelativeParentToResolveTarget(),this.relativeTarget=J(),this.relativeTargetOrigin=J(),qr(this.relativeTargetOrigin,this.layout.layoutBox,v.layout.layoutBox),Fe(this.relativeTarget,this.relativeTargetOrigin)):this.relativeParent=this.relativeTarget=void 0}if(!(!this.relativeTarget&&!this.targetDelta)){if(this.target||(this.target=J(),this.targetWithTransforms=J()),this.relativeTarget&&this.relativeTargetOrigin&&this.relativeParent&&this.relativeParent.target?(this.forceRelativeParentToResolveTarget(),X2(this.target,this.relativeTarget,this.relativeParent.target)):this.targetDelta?(this.resumingFrom?this.target=this.applyTransform(this.layout.layoutBox):Fe(this.target,this.layout.layoutBox),ov(this.target,this.targetDelta)):Fe(this.target,this.layout.layoutBox),this.attemptToResolveRelativeTarget){this.attemptToResolveRelativeTarget=!1;const v=this.getClosestProjectingParent();v&&!!v.resumingFrom==!!this.resumingFrom&&!v.options.layoutScroll&&v.target&&this.animationProgress!==1?(this.relativeParent=v,this.forceRelativeParentToResolveTarget(),this.relativeTarget=J(),this.relativeTargetOrigin=J(),qr(this.relativeTargetOrigin,this.target,v.target),Fe(this.relativeTarget,this.relativeTargetOrigin)):this.relativeParent=this.relativeTarget=void 0}Ir&&an.resolvedTargetDeltas++}}}getClosestProjectingParent(){if(!(!this.parent||Rl(this.parent.latestValues)||sv(this.parent.latestValues)))return this.parent.isProjecting()?this.parent:this.parent.getClosestProjectingParent()}isProjecting(){return!!((this.relativeTarget||this.targetDelta||this.options.layoutRoot)&&this.layout)}calcProjection(){var o;const a=this.getLead(),u=!!this.resumingFrom||this!==a;let c=!0;if((this.isProjectionDirty||!((o=this.parent)===null||o===void 0)&&o.isProjectionDirty)&&(c=!1),u&&(this.isSharedProjectionDirty||this.isTransformDirty)&&(c=!1),this.resolvedRelativeTargetAt===ce.timestamp&&(c=!1),c)return;const{layout:d,layoutId:f}=this.options;if(this.isTreeAnimating=!!(this.parent&&this.parent.isTreeAnimating||this.currentAnimation||this.pendingAnimation),this.isTreeAnimating||(this.targetDelta=this.relativeTarget=void 0),!this.layout||!(d||f))return;Fe(this.layoutCorrected,this.layout.layoutBox);const h=this.treeScale.x,v=this.treeScale.y;oj(this.layoutCorrected,this.treeScale,this.path,u),a.layout&&!a.target&&(this.treeScale.x!==1||this.treeScale.y!==1)&&(a.target=a.layout.layoutBox,a.targetWithTransforms=J());const{target:y}=a;if(!y){this.prevProjectionDelta&&(this.createProjectionDeltas(),this.scheduleRender());return}!this.projectionDelta||!this.prevProjectionDelta?this.createProjectionDeltas():(Kf(this.prevProjectionDelta.x,this.projectionDelta.x),Kf(this.prevProjectionDelta.y,this.projectionDelta.y)),Qr(this.projectionDelta,this.layoutCorrected,y,this.latestValues),(this.treeScale.x!==h||this.treeScale.y!==v||!Xf(this.projectionDelta.x,this.prevProjectionDelta.x)||!Xf(this.projectionDelta.y,this.prevProjectionDelta.y))&&(this.hasProjected=!0,this.scheduleRender(),this.notifyListeners(
+
+})=>e.max-e.min-parseFloat(t)-parseFloat(n),top:(e,{top:t})=>parseFloat(t),left:(e,{left:t})=>parseFloat(t),bottom:({y:e},{top:t})=>parseFloat(t)+(e.max-e.min),right:({x:e},{left:t})=>parseFloat(t)+(e.max-e.min),x:df(4,13),y:df(5,14)};lr.translateX=lr.x;lr.translateY=lr.y;const mn=new Set;let Pl=!1,Nl=!1;function Og(){if(Nl){const e=Array.from(mn).filter(r=>r.needsMeasurement),t=new Set(e.map(r=>r.element)),n=new Map;t.forEach(r=>{const i=Mk(r);i.length&&(n.set(r,i),r.render())}),e.forEach(r=>r.measureInitialState()),t.forEach(r=>{r.render();const i=n.get(r);i&&i.forEach(([s,o])=>{var a;(a=r.getValue(s))===null||a===void 0||a.set(o)})}),e.forEach(r=>r.measureEndState()),e.forEach(r=>{r.suspendedScrollY!==void 0&&window.scrollTo(0,r.suspendedScrollY)})}Nl=!1,Pl=!1,mn.forEach(e=>e.complete()),mn.clear()}function zg(){mn.forEach(e=>{e.readKeyframes(),e.needsMeasurement&&(Nl=!0)})}function Lk(){zg(),Og()}class fc{constructor(t,n,r,i,s,o=!1){this.isComplete=!1,this.isAsync=!1,this.needsMeasurement=!1,this.isScheduled=!1,this.unresolvedKeyframes=[...t],this.onComplete=n,this.name=r,this.motionValue=i,this.element=s,this.isAsync=o}scheduleResolve(){this.isScheduled=!0,this.isAsync?(mn.add(this),Pl||(Pl=!0,W.read(zg),W.resolveKeyframes(Og))):(this.readKeyframes(),this.complete())}readKeyframes(){const{unresolvedKeyframes:t,name:n,element:r,motionValue:i}=this;for(let s=0;s<t.length;s++)if(t[s]===null)if(s===0){const o=i==null?void 0:i.get(),a=t[t.length-1];if(o!==void 0)t[0]=o;else if(r&&n){const u=r.readValue(n,a);u!=null&&(t[0]=u)}t[0]===void 0&&(t[0]=a),i&&o===void 0&&i.set(t[0])}else t[s]=t[s-1]}setFinalKeyframe(){}measureInitialState(){}renderEndStyles(){}measureEndState(){}complete(){this.isComplete=!0,this.onComplete(this.unresolvedKeyframes,this.finalKeyframe),mn.delete(this)}cancel(){this.isComplete||(this.isScheduled=!1,mn.delete(this))}resume(){this.isComplete||this.scheduleResolve()}}const Fg=e=>/^-?(?:\d+(?:\.\d+)?|\.\d+)$/u.test(e),Rk=/^var\(--(?:([\w-]+)|([\w-]+), ?([a-zA-Z\d ()%#.,-]+))\)/u;function Vk(e){const t=Rk.exec(e);if(!t)return[,];const[,n,r,i]=t;return[`--${n??r}`,i]}function Bg(e,t,n=1){const[r,i]=Vk(e);if(!r)return;const s=window.getComputedStyle(t).getPropertyValue(r);if(s){const o=s.trim();return Fg(o)?parseFloat(o):o}return Gu(i)?Bg(i,t,n+1):i}const Ug=e=>t=>t.test(e),Dk={test:e=>e===
+
+,W,!(i||s))}const{parent:r}=e;r&&!r.hasCheckedOptimisedAppear&&pv(r)}function mv({attachResizeListener:e,defaultParent:t,measureScroll:n,checkIsScrollRoot:r,resetTransform:i}){return class{constructor(o={},a=t==null?void 0:t()){this.id=Lj++,this.animationId=0,this.children=new Set,this.options={},this.isTreeAnimating=!1,this.isAnimationBlocked=!1,this.isLayoutDirty=!1,this.isProjectionDirty=!1,this.isSharedProjectionDirty=!1,this.isTransformDirty=!1,this.updateManuallyBlocked=!1,this.updateBlockedByResize=!1,this.isUpdating=!1,this.isSVG=!1,this.needsReset=!1,this.shouldResetTransform=!1,this.hasCheckedOptimisedAppear=!1,this.treeScale={x:1,y:1},this.eventHandlers=new Map,this.hasTreeAnimated=!1,this.updateScheduled=!1,this.scheduleUpdate=()=>this.update(),this.projectionUpdateScheduled=!1,this.checkUpdateFailed=()=>{this.isUpdating&&(this.isUpdating=!1,this.clearAllSnapshots())},this.updateProjection=()=>{this.projectionUpdateScheduled=!1,Ir&&(an.totalNodes=an.resolvedTargetDeltas=an.recalculatedProjection=0),this.nodes.forEach(Dj),this.nodes.forEach(Fj),this.nodes.forEach(Bj),this.nodes.forEach(_j),Ir&&window.MotionDebug.record(an)},this.resolvedRelativeTargetAt=0,this.hasProjected=!1,this.isVisible=!0,this.animationProgress=0,this.sharedNodes=new Map,this.latestValues=o,this.root=a?a.root||a:this,this.path=a?[...a.path,a]:[],this.parent=a,this.depth=a?a.depth+1:0;for(let u=0;u<this.path.length;u++)this.path[u].shouldResetTransform=!0;this.root===this&&(this.nodes=new xj)}addEventListener(o,a){return this.eventHandlers.has(o)||this.eventHandlers.set(o,new oc),this.eventHandlers.get(o).add(a)}notifyListeners(o,...a){const u=this.eventHandlers.get(o);u&&u.notify(...a)}hasListeners(o){return this.eventHandlers.has(o)}mount(o,a=this.root.hasTreeAnimated){if(this.instance)return;this.isSVG=vj(o),this.instance=o;const{layoutId:u,layout:c,visualElement:d}=this.options;if(d&&!d.current&&d.mount(o),this.root.nodes.add(this),this.parent&&this.parent.children.add(this),a&&(c||u)&&(this.isLayoutDirty=!0),e){let f;const h=()=>this.root.updateBlockedByResize=!1;e(o,()=>{this.root.updateBlockedByResize=!0,f&&f(),f=wj(h,250),ws.hasAnimatedSinceResize&&(ws.hasAnimatedSinceResize=!1,this.nodes.forEach(eh))})}u&&this.root.registerSharedNode(u,this),this.options.animate!==!1&&d&&(u||c)&&this.addEventListener(
+
+,this.handlePointerUp))}updateHandlers(t){this.handlers=t}end(){this.removeListeners&&this.removeListeners(),Ht(this.updatePoint)}}function ha(e,t){return t?{point:t(e.point)}:e}function jf(e,t){return{x:e.x-t.x,y:e.y-t.y}}function pa({point:e},t){return{point:e,delta:jf(e,tv(t)),offset:jf(e,W2(t)),velocity:$2(t,.1)}}function W2(e){return e[0]}function tv(e){return e[e.length-1]}function $2(e,t){if(e.length<2)return{x:0,y:0};let n=e.length-1,r=null;const i=tv(e);for(;n>=0&&(r=e[n],!(i.timestamp-r.timestamp>yt(t)));)n--;if(!r)return{x:0,y:0};const s=xt(i.timestamp-r.timestamp);if(s===0)return{x:0,y:0};const o={x:(i.x-r.x)/s,y:(i.y-r.y)/s};return o.x===1/0&&(o.x=0),o.y===1/0&&(o.y=0),o}const nv=1e-4,H2=1-nv,G2=1+nv,rv=.01,Y2=0-rv,Q2=0+rv;function Ie(e){return e.max-e.min}function q2(e,t,n){return Math.abs(e-t)<=n}function bf(e,t,n,r=.5){e.origin=r,e.originPoint=G(t.min,t.max,e.origin),e.scale=Ie(n)/Ie(t),e.translate=G(n.min,n.max,e.origin)-e.originPoint,(e.scale>=H2&&e.scale<=G2||isNaN(e.scale))&&(e.scale=1),(e.translate>=Y2&&e.translate<=Q2||isNaN(e.translate))&&(e.translate=0)}function Qr(e,t,n,r){bf(e.x,t.x,n.x,r?r.originX:void 0),bf(e.y,t.y,n.y,r?r.originY:void 0)}function Sf(e,t,n){e.min=n.min+t.min,e.max=e.min+Ie(t)}function X2(e,t,n){Sf(e.x,t.x,n.x),Sf(e.y,t.y,n.y)}function Tf(e,t,n){e.min=t.min-n.min,e.max=e.min+Ie(t)}function qr(e,t,n){Tf(e.x,t.x,n.x),Tf(e.y,t.y,n.y)}function Z2(e,{min:t,max:n},r){return t!==void 0&&e<t?e=r?G(t,e,r.min):Math.max(e,t):n!==void 0&&e>n&&(e=r?G(n,e,r.max):Math.min(e,n)),e}function Cf(e,t,n){return{min:t!==void 0?e.min+t:void 0,max:n!==void 0?e.max+n-(e.max-e.min):void 0}}function J2(e,{top:t,left:n,bottom:r,right:i}){return{x:Cf(e.x,n,i),y:Cf(e.y,t,r)}}function Pf(e,t){let n=t.min-e.min,r=t.max-e.max;return t.max-t.min<e.max-e.min&&([n,r]=[r,n]),{min:n,max:r}}function ej(e,t){return{x:Pf(e.x,t.x),y:Pf(e.y,t.y)}}function tj(e,t){let n=.5;const r=Ie(e),i=Ie(t);return i>r?n=or(t.min,t.max-r,e.min):r>i&&(n=or(e.min,e.max-i,t.min)),St(0,1,n)}function nj(e,t){const n={};return t.min!==void 0&&(n.min=t.min-e.min),t.max!==void 0&&(n.max=t.max-e.min),n}const Ll=.35;function rj(e=Ll){return e===!1?e=0:e===!0&&(e=Ll),{x:Nf(e,
+
+)}finishAnimation(){this.currentAnimation&&(this.mixTargetDelta&&this.mixTargetDelta(Zf),this.currentAnimation.stop()),this.completeAnimation()}applyTransformsToTarget(){const o=this.getLead();let{targetWithTransforms:a,target:u,layout:c,latestValues:d}=o;if(!(!a||!u||!c)){if(this!==o&&this.layout&&c&&gv(this.options.animationType,this.layout.layoutBox,c.layoutBox)){u=this.target||J();const f=Ie(this.layout.layoutBox.x);u.x.min=o.target.x.min,u.x.max=u.x.min+f;const h=Ie(this.layout.layoutBox.y);u.y.min=o.target.y.min,u.y.max=u.y.min+h}Fe(a,u),Wn(a,d),Qr(this.projectionDeltaWithTransform,this.layoutCorrected,a,d)}}registerSharedNode(o,a){this.sharedNodes.has(o)||this.sharedNodes.set(o,new Ej),this.sharedNodes.get(o).add(a);const c=a.options.initialPromotionConfig;a.promote({transition:c?c.transition:void 0,preserveFollowOpacity:c&&c.shouldPreserveFollowOpacity?c.shouldPreserveFollowOpacity(a):void 0})}isLead(){const o=this.getStack();return o?o.lead===this:!0}getLead(){var o;const{layoutId:a}=this.options;return a?((o=this.getStack())===null||o===void 0?void 0:o.lead)||this:this}getPrevLead(){var o;const{layoutId:a}=this.options;return a?(o=this.getStack())===null||o===void 0?void 0:o.prevLead:void 0}getStack(){const{layoutId:o}=this.options;if(o)return this.root.sharedNodes.get(o)}promote({needsReset:o,transition:a,preserveFollowOpacity:u}={}){const c=this.getStack();c&&c.promote(this,u),o&&(this.projectionDelta=void 0,this.needsReset=!0),a&&this.setOptions({transition:a})}relegate(){const o=this.getStack();return o?o.relegate(this):!1}resetSkewAndRotation(){const{visualElement:o}=this.options;if(!o)return;let a=!1;const{latestValues:u}=o;if((u.z||u.rotate||u.rotateX||u.rotateY||u.rotateZ||u.skewX||u.skewY)&&(a=!0),!a)return;const c={};u.z&&va(
+
+||(r&&s.options.layoutScroll&&s.scroll&&s!==s.root&&Wn(e,{x:-s.scroll.offset.x,y:-s.scroll.offset.y}),o&&(t.x*=o.x.scale,t.y*=o.y.scale,ov(e,o)),r&&on(s.latestValues)&&Wn(e,s.latestValues))}t.x<Df&&t.x>Vf&&(t.x=1),t.y<Df&&t.y>Vf&&(t.y=1)}function Kn(e,t){e.min=e.min+t,e.max=e.max+t}function _f(e,t,n,r,i=.5){const s=G(e.min,e.max,i);Vl(e,t,n,s,r)}function Wn(e,t){_f(e.x,t.x,t.scaleX,t.scale,t.originX),_f(e.y,t.y,t.scaleY,t.scale,t.originY)}function av(e,t){return iv(sj(e.getBoundingClientRect(),t))}function aj(e,t,n){const r=av(e,n),{scroll:i}=t;return i&&(Kn(r.x,i.offset.x),Kn(r.y,i.offset.y)),r}const lv=({current:e})=>e?e.ownerDocument.defaultView:null,lj=new WeakMap;class uj{constructor(t){this.openDragLock=null,this.isDragging=!1,this.currentDirection=null,this.originPoint={x:0,y:0},this.constraints=!1,this.hasMutatedConstraints=!1,this.elastic=J(),this.visualElement=t}start(t,{snapToCursor:n=!1}={}){const{presenceContext:r}=this.visualElement;if(r&&r.isPresent===!1)return;const i=d=>{const{dragSnapToOrigin:f}=this.getProps();f?this.pauseAnimation():this.stopAnimation(),n&&this.snapToCursor(Ai(d).point)},s=(d,f)=>{const{drag:h,dragPropagation:v,onDragStart:y}=this.getProps();if(h&&!v&&(this.openDragLock&&this.openDragLock(),this.openDragLock=tk(h),!this.openDragLock))return;this.isDragging=!0,this.currentDirection=null,this.resolveConstraints(),this.visualElement.projection&&(this.visualElement.projection.isAnimationBlocked=!0,this.visualElement.projection.target=void 0),Be(k=>{let m=this.getAxisMotionValue(k).get()||0;if(ct.test(m)){const{projection:p}=this.visualElement;if(p&&p.layout){const g=p.layout.layoutBox[k];g&&(m=Ie(g)*(parseFloat(m)/100))}}this.originPoint[k]=m}),y&&W.postRender(()=>y(d,f)),Sl(this.visualElement,
+
+?()=>{r(),W.read(()=>{this.events.change.getSize()||this.stop()})}:r}clearListeners(){for(const t in this.events)this.events[t].clear()}attach(t,n){this.passiveEffect=t,this.stopPassiveEffect=n}set(t,n=!0){!n||!this.passiveEffect?this.updateAndNotify(t,n):this.passiveEffect(t,this.updateAndNotify)}setWithVelocity(t,n,r){this.set(n),this.prev=void 0,this.prevFrameValue=t,this.prevUpdatedAt=this.updatedAt-r}jump(t,n=!0){this.updateAndNotify(t),this.prev=t,this.prevUpdatedAt=this.prevFrameValue=void 0,n&&this.stop(),this.stopPassiveEffect&&this.stopPassiveEffect()}get(){return this.current}getPrevious(){return this.prev}getVelocity(){const t=dt.now();if(!this.canTrackVelocity||this.prevFrameValue===void 0||t-this.updatedAt>af)return 0;const n=Math.min(this.updatedAt-this.prevUpdatedAt,af);return kg(parseFloat(this.current)-parseFloat(this.prevFrameValue),n)}start(t){return this.stop(),new Promise(n=>{this.hasAnimated=!0,this.animation=t(n),this.events.animationStart&&this.events.animationStart.notify()}).then(()=>{this.events.animationComplete&&this.events.animationComplete.notify(),this.clearAnimation()})}stop(){this.animation&&(this.animation.stop(),this.events.animationCancel&&this.events.animationCancel.notify()),this.clearAnimation()}isAnimating(){return!!this.animation}clearAnimation(){delete this.animation}destroy(){this.clearListeners(),this.stop(),this.stopPassiveEffect&&this.stopPassiveEffect()}}function yi(e,t){return new ik(e,t)}function sk(e,t,n){e.hasValue(t)?e.getValue(t).set(n):e.addValue(t,yi(n))}function ok(e,t){const n=Po(e,t);let{transitionEnd:r={},transition:i={},...s}=n||{};s={...s,...r};for(const o in s){const a=yw(s[o]);sk(e,o,a)}}function ak(e){return!!(xe(e)&&e.add)}function Sl(e,t){const n=e.getValue(
+
+];function Hf(e,t,n,r){$f(e.x,t,Cj,n?n.x:void 0,r?r.x:void 0),$f(e.y,t,Pj,n?n.y:void 0,r?r.y:void 0)}function Gf(e){return e.translate===0&&e.scale===1}function fv(e){return Gf(e.x)&&Gf(e.y)}function Yf(e,t){return e.min===t.min&&e.max===t.max}function Nj(e,t){return Yf(e.x,t.x)&&Yf(e.y,t.y)}function Qf(e,t){return Math.round(e.min)===Math.round(t.min)&&Math.round(e.max)===Math.round(t.max)}function hv(e,t){return Qf(e.x,t.x)&&Qf(e.y,t.y)}function qf(e){return Ie(e.x)/Ie(e.y)}function Xf(e,t){return e.translate===t.translate&&e.scale===t.scale&&e.originPoint===t.originPoint}class Ej{constructor(){this.members=[]}add(t){ic(this.members,t),t.scheduleRender()}remove(t){if(sc(this.members,t),t===this.prevLead&&(this.prevLead=void 0),t===this.lead){const n=this.members[this.members.length-1];n&&this.promote(n)}}relegate(t){const n=this.members.findIndex(i=>t===i);if(n===0)return!1;let r;for(let i=n;i>=0;i--){const s=this.members[i];if(s.isPresent!==!1){r=s;break}}return r?(this.promote(r),!0):!1}promote(t,n){const r=this.lead;if(t!==r&&(this.prevLead=r,this.lead=t,t.show(),r)){r.instance&&r.scheduleRender(),t.scheduleRender(),t.resumeFrom=r,n&&(t.resumeFrom.preserveOpacity=!0),r.snapshot&&(t.snapshot=r.snapshot,t.snapshot.latestValues=r.animationValues||r.latestValues),t.root&&t.root.isUpdating&&(t.isLayoutDirty=!0);const{crossfade:i}=t.options;i===!1&&r.hide()}}exitAnimationComplete(){this.members.forEach(t=>{const{options:n,resumingFrom:r}=t;n.onExitComplete&&n.onExitComplete(),r&&r.options.onExitComplete&&r.options.onExitComplete()})}scheduleRender(){this.members.forEach(t=>{t.instance&&t.scheduleRender(!1)})}removeLeadSnapshot(){this.lead&&this.lead.snapshot&&(this.lead.snapshot=void 0)}}function Aj(e,t,n){let r=
+
++i,o=t[s];o&&(this.propEventSubscriptions[i]=this.on(i,o))}this.prevMotionValues=fb(this,this.scrapeMotionValuesFromProps(t,this.prevProps,this),this.prevMotionValues),this.handleChildMotionValue&&this.handleChildMotionValue(),this.onUpdate&&this.onUpdate(this)}getProps(){return this.props}getVariant(t){return this.props.variants?this.props.variants[t]:void 0}getDefaultTransition(){return this.props.transition}getTransformPagePoint(){return this.props.transformPagePoint}getClosestVariantNode(){return this.isVariantNode?this:this.parent?this.parent.getClosestVariantNode():void 0}addVariantChild(t){const n=this.getClosestVariantNode();if(n)return n.variantChildren&&n.variantChildren.add(t),()=>n.variantChildren.delete(t)}addValue(t,n){const r=this.values.get(t);n!==r&&(r&&this.removeValue(t),this.bindToMotionValue(t,n),this.values.set(t,n),this.latestValues[t]=n.get())}removeValue(t){this.values.delete(t);const n=this.valueSubscriptions.get(t);n&&(n(),this.valueSubscriptions.delete(t)),delete this.latestValues[t],this.removeValueFromRenderState(t,this.renderState)}hasValue(t){return this.values.has(t)}getValue(t,n){if(this.props.values&&this.props.values[t])return this.props.values[t];let r=this.values.get(t);return r===void 0&&n!==void 0&&(r=yi(n===null?void 0:n,{owner:this}),this.addValue(t,r)),r}readValue(t,n){var r;let i=this.latestValues[t]!==void 0||!this.current?this.latestValues[t]:(r=this.getBaseTargetFromProps(this.props,t))!==null&&r!==void 0?r:this.readValueFromInstance(this.current,t,this.options);return i!=null&&(typeof i==
+
+,y)),Ir&&an.recalculatedProjection++}hide(){this.isVisible=!1}show(){this.isVisible=!0}scheduleRender(o=!0){var a;if((a=this.options.visualElement)===null||a===void 0||a.scheduleRender(),o){const u=this.getStack();u&&u.scheduleRender()}this.resumingFrom&&!this.resumingFrom.instance&&(this.resumingFrom=void 0)}createProjectionDeltas(){this.prevProjectionDelta=Un(),this.projectionDelta=Un(),this.projectionDeltaWithTransform=Un()}setAnimationOrigin(o,a=!1){const u=this.snapshot,c=u?u.latestValues:{},d={...this.latestValues},f=Un();(!this.relativeParent||!this.relativeParent.options.layoutRoot)&&(this.relativeTarget=this.relativeTargetOrigin=void 0),this.attemptToResolveRelativeTarget=!a;const h=J(),v=u?u.source:void 0,y=this.layout?this.layout.source:void 0,x=v!==y,k=this.getStack(),m=!k||k.members.length<=1,p=!!(x&&!m&&this.options.crossfade===!0&&!this.path.some($j));this.animationProgress=0;let g;this.mixTargetDelta=j=>{const b=j/1e3;th(f.x,o.x,b),th(f.y,o.y,b),this.setTargetDelta(f),this.relativeTarget&&this.relativeTargetOrigin&&this.layout&&this.relativeParent&&this.relativeParent.layout&&(qr(h,this.layout.layoutBox,this.relativeParent.layout.layoutBox),Wj(this.relativeTarget,this.relativeTargetOrigin,h,b),g&&Nj(this.relativeTarget,g)&&(this.isProjectionDirty=!1),g||(g=J()),Fe(g,this.relativeTarget)),x&&(this.animationValues=d,jj(d,c,this.latestValues,b,p,m)),this.root.scheduleUpdateProjection(),this.scheduleRender(),this.animationProgress=b},this.mixTargetDelta(this.options.layoutRoot?1e3:0)}startAnimation(o){this.notifyListeners(
+
+,!1)}updateAxis(t,n,r){const{drag:i}=this.getProps();if(!r||!rs(t,i,this.currentDirection))return;const s=this.getAxisMotionValue(t);let o=this.originPoint[t]+r[t];this.constraints&&this.constraints[t]&&(o=Z2(o,this.constraints[t],this.elastic[t])),s.set(o)}resolveConstraints(){var t;const{dragConstraints:n,dragElastic:r}=this.getProps(),i=this.visualElement.projection&&!this.visualElement.projection.layout?this.visualElement.projection.measure(!1):(t=this.visualElement.projection)===null||t===void 0?void 0:t.layout,s=this.constraints;n&&Fn(n)?this.constraints||(this.constraints=this.resolveRefConstraints()):n&&i?this.constraints=J2(i.layoutBox,n):this.constraints=!1,this.elastic=rj(r),s!==this.constraints&&i&&this.constraints&&!this.hasMutatedConstraints&&Be(o=>{this.constraints!==!1&&this.getAxisMotionValue(o)&&(this.constraints[o]=nj(i.layoutBox[o],this.constraints[o]))})}resolveRefConstraints(){const{dragConstraints:t,onMeasureDragConstraints:n}=this.getProps();if(!t||!Fn(t))return!1;const r=t.current,{projection:i}=this.visualElement;if(!i||!i.layout)return!1;const s=aj(r,i.root,this.visualElement.getTransformPagePoint());let o=ej(i.layout.layoutBox,s);if(n){const a=n(ij(o));this.hasMutatedConstraints=!!a,a&&(o=iv(a))}return o}startAnimation(t){const{drag:n,dragMomentum:r,dragElastic:i,dragTransition:s,dragSnapToOrigin:o,onDragTransitionEnd:a}=this.getProps(),u=this.constraints||{},c=Be(d=>{if(!rs(d,n,this.currentDirection))return;let f=u&&u[d]||{};o&&(f={min:0,max:0});const h=i?200:1e6,v=i?40:1e7,y={type:
+
+,velocity:r?t[d]:0,bounceStiffness:h,bounceDamping:v,timeConstant:750,restDelta:1,restSpeed:10,...s,...f};return this.startAxisValueAnimation(d,y)});return Promise.all(c).then(a)}startAxisValueAnimation(t,n){const r=this.getAxisMotionValue(t);return Sl(this.visualElement,t),r.start(mc(t,r,0,n,this.visualElement,!1))}stopAnimation(){Be(t=>this.getAxisMotionValue(t).stop())}pauseAnimation(){Be(t=>{var n;return(n=this.getAxisMotionValue(t).animation)===null||n===void 0?void 0:n.pause()})}getAnimationState(t){var n;return(n=this.getAxisMotionValue(t).animation)===null||n===void 0?void 0:n.state}getAxisMotionValue(t){const n=`_drag${t.toUpperCase()}`,r=this.visualElement.getProps(),i=r[n];return i||this.visualElement.getValue(t,(r.initial?r.initial[t]:void 0)||0)}snapToCursor(t){Be(n=>{const{drag:r}=this.getProps();if(!rs(n,r,this.currentDirection))return;const{projection:i}=this.visualElement,s=this.getAxisMotionValue(n);if(i&&i.layout){const{min:o,max:a}=i.layout.layoutBox[n];s.set(t[n]-G(o,a,.5))}})}scalePositionWithinConstraints(){if(!this.visualElement.current)return;const{drag:t,dragConstraints:n}=this.getProps(),{projection:r}=this.visualElement;if(!Fn(n)||!r||!this.constraints)return;this.stopAnimation();const i={x:0,y:0};Be(o=>{const a=this.getAxisMotionValue(o);if(a&&this.constraints!==!1){const u=a.get();i[o]=tj({min:u,max:u},this.constraints[o])}});const{transformTemplate:s}=this.visualElement.getProps();this.visualElement.current.style.transform=s?s({},
+
+,!t);n&&!t&&i.then(()=>n(this.id))}mount(){const{register:t}=this.node.presenceContext||{};t&&(this.unmount=t(this.id))}unmount(){}}const B2={animation:{Feature:O2},exit:{Feature:F2}};function wi(e,t,n,r={passive:!0}){return e.addEventListener(t,n,r),()=>e.removeEventListener(t,n)}function Ai(e){return{point:{x:e.pageX,y:e.pageY}}}const U2=e=>t=>rc(t)&&e(t,Ai(t));function Yr(e,t,n,r){return wi(e,t,U2(n),r)}const kf=(e,t)=>Math.abs(e-t);function K2(e,t){const n=kf(e.x,t.x),r=kf(e.y,t.y);return Math.sqrt(n**2+r**2)}class ev{constructor(t,n,{transformPagePoint:r,contextWindow:i,dragSnapToOrigin:s=!1}={}){if(this.startEvent=null,this.lastMoveEvent=null,this.lastMoveEventInfo=null,this.handlers={},this.contextWindow=window,this.updatePoint=()=>{if(!(this.lastMoveEvent&&this.lastMoveEventInfo))return;const f=pa(this.lastMoveEventInfo,this.history),h=this.startEvent!==null,v=K2(f.offset,{x:0,y:0})>=3;if(!h&&!v)return;const{point:y}=f,{timestamp:x}=ce;this.history.push({...y,timestamp:x});const{onStart:k,onMove:m}=this.handlers;h||(k&&k(this.lastMoveEvent,f),this.startEvent=this.lastMoveEvent),m&&m(this.lastMoveEvent,f)},this.handlePointerMove=(f,h)=>{this.lastMoveEvent=f,this.lastMoveEventInfo=ha(h,this.transformPagePoint),W.update(this.updatePoint,!0)},this.handlePointerUp=(f,h)=>{this.end();const{onEnd:v,onSessionEnd:y,resumeAnimation:x}=this.handlers;if(this.dragSnapToOrigin&&x&&x(),!(this.lastMoveEvent&&this.lastMoveEventInfo))return;const k=pa(f.type===
+
+,velocity:t.getVelocity(),...a,delay:-c,onUpdate:h=>{t.set(h),a.onUpdate&&a.onUpdate(h)},onComplete:()=>{o(),a.onComplete&&a.onComplete()},name:e,motionValue:t,element:s?void 0:i};P2(a)||(d={...d,...C2(e,d)}),d.duration&&(d.duration=yt(d.duration)),d.repeatDelay&&(d.repeatDelay=yt(d.repeatDelay)),d.from!==void 0&&(d.keyframes[0]=d.from);let f=!1;if((d.type===!1||d.duration===0&&!d.repeatDelay)&&(d.duration=0,d.delay===0&&(f=!0)),f&&!s&&t.get()!==void 0){const h=No(d.keyframes,a);if(h!==void 0)return W.update(()=>{d.onUpdate(h),d.onComplete()}),new Hw([])}return!s&&xf.supports(d)?new xf(d):new pc(d)};function N2({protectedKeys:e,needsAnimating:t},n){const r=e.hasOwnProperty(n)&&t[n]!==!0;return t[n]=!1,r}function Zg(e,t,{delay:n=0,transitionOverride:r,type:i}={}){var s;let{transition:o=e.getDefaultTransition(),transitionEnd:a,...u}=t;r&&(o=r);const c=[],d=i&&e.animationState&&e.animationState.getState()[i];for(const f in u){const h=e.getValue(f,(s=e.latestValues[f])!==null&&s!==void 0?s:null),v=u[f];if(v===void 0||d&&N2(d,f))continue;const y={delay:n,...ec(o||{},f)};let x=!1;if(window.MotionHandoffAnimation){const m=jg(e);if(m){const p=window.MotionHandoffAnimation(m,f,W);p!==null&&(y.startTime=p,x=!0)}}Sl(e,f),h.start(mc(f,h,v,e.shouldReduceMotion&&wg.has(f)?{type:!1}:y,e,x));const k=h.animation;k&&c.push(k)}return a&&Promise.all(c).then(()=>{W.update(()=>{a&&ok(e,a)})}),c}function Ml(e,t,n={}){var r;const i=Po(e,t,n.type===
+
+),onPlay:k,onComplete:m};(d.shouldReduceMotion||this.options.layoutRoot)&&(j.delay=0,j.type=!1),this.startAnimation(j)}else h||eh(this),this.isLead()&&this.options.onExitComplete&&this.options.onExitComplete();this.targetLayout=y})}unmount(){this.options.layoutId&&this.willUpdate(),this.root.nodes.remove(this);const o=this.getStack();o&&o.remove(this),this.parent&&this.parent.children.delete(this),this.instance=void 0,Ht(this.updateProjection)}blockUpdate(){this.updateManuallyBlocked=!0}unblockUpdate(){this.updateManuallyBlocked=!1}isUpdateBlocked(){return this.updateManuallyBlocked||this.updateBlockedByResize}isTreeAnimationBlocked(){return this.isAnimationBlocked||this.parent&&this.parent.isTreeAnimationBlocked()||!1}startUpdate(){this.isUpdateBlocked()||(this.isUpdating=!0,this.nodes&&this.nodes.forEach(Uj),this.animationId++)}getTransformTemplate(){const{visualElement:o}=this.options;return o&&o.getProps().transformTemplate}willUpdate(o=!0){if(this.root.hasTreeAnimated=!0,this.root.isUpdateBlocked()){this.options.onExitComplete&&this.options.onExitComplete();return}if(window.MotionCancelOptimisedAnimation&&!this.hasCheckedOptimisedAppear&&pv(this),!this.root.isUpdating&&this.root.startUpdate(),this.isLayoutDirty)return;this.isLayoutDirty=!0;for(let d=0;d<this.path.length;d++){const f=this.path[d];f.shouldResetTransform=!0,f.updateScroll(
+
+)continue;const P=I2(p.prevProp,g);let S=P||m===u&&p.isActive&&!T&&j||k>y&&j,A=!1;const L=Array.isArray(g)?g:[g];let z=L.reduce(i(m),{});b===!1&&(z={});const{prevResolvedValues:it={}}=p,Zt={...it,...z},yr=re=>{S=!0,h.has(re)&&(A=!0,h.delete(re)),p.needsAnimating[re]=!0;const E=e.getValue(re);E&&(E.liveStyle=!1)};for(const re in Zt){const E=z[re],V=it[re];if(v.hasOwnProperty(re))continue;let _=!1;kl(E)&&kl(V)?_=!fg(E,V):_=E!==V,_?E!=null?yr(re):h.add(re):E!==void 0&&h.has(re)?yr(re):p.protectedKeys[re]=!0}p.prevProp=g,p.prevResolvedValues=z,p.isActive&&(v={...v,...z}),r&&e.blockInitialAnimation&&(S=!1),S&&(!(T&&P)||A)&&f.push(...L.map(re=>({animation:re,options:{type:m}})))}if(h.size){const k={};h.forEach(m=>{const p=e.getBaseTarget(m),g=e.getValue(m);g&&(g.liveStyle=!0),k[m]=p??null}),f.push({animation:k})}let x=!!f.length;return r&&(c.initial===!1||c.initial===c.animate)&&!e.manuallyAnimateOnMount&&(x=!1),r=!1,x?t(f):Promise.resolve()}function a(u,c){var d;if(n[u].isActive===c)return Promise.resolve();(d=e.variantChildren)===null||d===void 0||d.forEach(h=>{var v;return(v=h.animationState)===null||v===void 0?void 0:v.setActive(u,c)}),n[u].isActive=c;const f=o(u);for(const h in n)n[h].protectedKeys={};return f}return{animateChanges:o,setActive:a,setAnimateFunction:s,getState:()=>n,reset:()=>{n=wf(),r=!0}}}function I2(e,t){return typeof t==
+
+)}update(){if(this.updateScheduled=!1,this.isUpdateBlocked()){this.unblockUpdate(),this.clearAllSnapshots(),this.nodes.forEach(Jf);return}this.isUpdating||this.nodes.forEach(Oj),this.isUpdating=!1,this.nodes.forEach(zj),this.nodes.forEach(Rj),this.nodes.forEach(Vj),this.clearAllSnapshots();const a=dt.now();ce.delta=St(0,1e3/60,a-ce.timestamp),ce.timestamp=a,ce.isProcessing=!0,aa.update.process(ce),aa.preRender.process(ce),aa.render.process(ce),ce.isProcessing=!1}didUpdate(){this.updateScheduled||(this.updateScheduled=!0,Wu.read(this.scheduleUpdate))}clearAllSnapshots(){this.nodes.forEach(Ij),this.sharedNodes.forEach(Kj)}scheduleUpdateProjection(){this.projectionUpdateScheduled||(this.projectionUpdateScheduled=!0,W.preRender(this.updateProjection,!1,!0))}scheduleCheckAfterUnmount(){W.postRender(()=>{this.isLayoutDirty?this.root.didUpdate():this.root.checkUpdateFailed()})}updateSnapshot(){this.snapshot||!this.instance||(this.snapshot=this.measure())}updateLayout(){if(!this.instance||(this.updateScroll(),!(this.options.alwaysMeasureLayout&&this.isLead())&&!this.isLayoutDirty))return;if(this.resumeFrom&&!this.resumeFrom.instance)for(let u=0;u<this.path.length;u++)this.path[u].updateScroll();const o=this.layout;this.layout=this.measure(!1),this.layoutCorrected=J(),this.isLayoutDirty=!1,this.projectionDelta=void 0,this.notifyListeners(
+
+,this.latestValues),this.render=()=>{this.current&&(this.triggerBuild(),this.renderInstance(this.current,this.renderState,this.props.style,this.projection))},this.renderScheduledAt=0,this.scheduleRender=()=>{const v=dt.now();this.renderScheduledAt<v&&(this.renderScheduledAt=v,W.render(this.render,!1,!0))};const{latestValues:u,renderState:c,onUpdate:d}=o;this.onUpdate=d,this.latestValues=u,this.baseTarget={...u},this.initialValues=n.initial?{...u}:{},this.renderState=c,this.parent=t,this.props=n,this.presenceContext=r,this.depth=t?t.depth+1:0,this.reducedMotionConfig=i,this.options=a,this.blockInitialAnimation=!!s,this.isControllingVariants=Co(n),this.isVariantNode=Xm(n),this.isVariantNode&&(this.variantChildren=new Set),this.manuallyAnimateOnMount=!!(t&&t.current);const{willChange:f,...h}=this.scrapeMotionValuesFromProps(n,{},this);for(const v in h){const y=h[v];u[v]!==void 0&&xe(y)&&y.set(u[v],!1)}}mount(t){this.current=t,lh.set(t,this),this.projection&&!this.projection.instance&&this.projection.mount(t),this.parent&&this.isVariantNode&&!this.isControllingVariants&&(this.removeFromVariantTree=this.parent.addVariantChild(this)),this.values.forEach((n,r)=>this.bindToMotionValue(r,n)),yv.current||ub(),this.shouldReduceMotion=this.reducedMotionConfig===
+
+?G(e,t,n):hc(e)(e,t)}const Qk=5;function Yg(e,t,n){const r=Math.max(t-Qk,0);return kg(n-e(r),t-r)}const q={stiffness:100,damping:10,mass:1,velocity:0,duration:800,bounce:.3,visualDuration:.3,restSpeed:{granular:.01,default:2},restDelta:{granular:.005,default:.5},minDuration:.01,maxDuration:10,minDamping:.05,maxDamping:1},fa=.001;function qk({duration:e=q.duration,bounce:t=q.bounce,velocity:n=q.velocity,mass:r=q.mass}){let i,s,o=1-t;o=St(q.minDamping,q.maxDamping,o),e=St(q.minDuration,q.maxDuration,xt(e)),o<1?(i=c=>{const d=c*o,f=d*e,h=d-n,v=Al(c,o),y=Math.exp(-f);return fa-h/v*y},s=c=>{const f=c*o*e,h=f*n+n,v=Math.pow(o,2)*Math.pow(c,2)*e,y=Math.exp(-f),x=Al(Math.pow(c,2),o);return(-i(c)+fa>0?-1:1)*((h-v)*y)/x}):(i=c=>{const d=Math.exp(-c*e),f=(c-n)*e+1;return-fa+d*f},s=c=>{const d=Math.exp(-c*e),f=(n-c)*(e*e);return d*f});const a=5/e,u=Zk(i,s,a);if(e=yt(e),isNaN(u))return{stiffness:q.stiffness,damping:q.damping,duration:e};{const c=Math.pow(u,2)*r;return{stiffness:c,damping:o*2*Math.sqrt(r*c),duration:e}}}const Xk=12;function Zk(e,t,n){let r=n;for(let i=1;i<Xk;i++)r=r-e(r)/t(r);return r}function Al(e,t){return e*Math.sqrt(1-t*t)}const Jk=[
+
+?t!==e:Array.isArray(t)?!fg(t,e):!1}function tn(e=!1){return{isActive:e,protectedKeys:{},needsAnimating:{},prevResolvedValues:{}}}function wf(){return{animate:tn(!0),whileInView:tn(),whileHover:tn(),whileTap:tn(),whileDrag:tn(),whileFocus:tn(),exit:tn()}}class Xt{constructor(t){this.isMounted=!1,this.node=t}update(){}}class O2 extends Xt{constructor(t){super(t),t.animationState||(t.animationState=_2(t))}updateAnimationControlsSubscription(){const{animate:t}=this.node.getProps();To(t)&&(this.unmountControls=t.subscribe(this.node))}mount(){this.updateAnimationControlsSubscription()}update(){const{animate:t}=this.node.getProps(),{animate:n}=this.node.prevProps||{};t!==n&&this.updateAnimationControlsSubscription()}unmount(){var t;this.node.animationState.reset(),(t=this.unmountControls)===null||t===void 0||t.call(this)}}let z2=0;class F2 extends Xt{constructor(){super(...arguments),this.id=z2++}update(){if(!this.node.presenceContext)return;const{isPresent:t,onExitComplete:n}=this.node.presenceContext,{isPresent:r}=this.node.prevPresenceContext||{};if(!this.node.animationState||t===r)return;const i=this.node.animationState.setActive(
+
+,()=>{this.safeToRemove()}),s.setOptions({...s.options,onExitComplete:()=>this.safeToRemove()})),ws.hasEverUpdated=!0}getSnapshotBeforeUpdate(t){const{layoutDependency:n,visualElement:r,drag:i,isPresent:s}=this.props,o=r.projection;return o&&(o.isPresent=s,i||t.layoutDependency!==n||n===void 0?o.willUpdate():this.safeToRemove(),t.isPresent!==s&&(s?o.promote():o.relegate()||W.postRender(()=>{const a=o.getStack();(!a||!a.members.length)&&this.safeToRemove()}))),null}componentDidUpdate(){const{projection:t}=this.props.visualElement;t&&(t.root.didUpdate(),Wu.postRender(()=>{!t.currentAnimation&&t.isLead()&&this.safeToRemove()}))}componentWillUnmount(){const{visualElement:t,layoutGroup:n,switchLayoutGroup:r}=this.props,{projection:i}=t;i&&(i.scheduleCheckAfterUnmount(),n&&n.group&&n.group.remove(i),r&&r.deregister&&r.deregister(i))}safeToRemove(){const{safeToRemove:t}=this.props;t&&t()}render(){return null}}function uv(e){const[t,n]=$m(),r=w.useContext(_u);return l.jsx(pj,{...e,layoutGroup:r,switchLayoutGroup:w.useContext(Jm),isPresent:t,safeToRemove:n})}const mj={borderRadius:{...Er,applyTo:[
+
+&&p.length&&(j=p),m(Yd(j)),x(c);return}const{forceRender:g}=w.useContext(_u);return l.jsx(l.Fragment,{children:k.map(j=>{const b=es(j),T=o&&!a?!1:c===k||d.includes(b),P=()=>{if(v.has(b))v.set(b,!0);else return;let S=!0;v.forEach(A=>{A||(S=!1)}),S&&(g==null||g(),m(h.current),o&&(u==null||u()),r&&r())};return l.jsx(Q1,{isPresent:T,initial:!f.current||n?void 0:!1,custom:T?void 0:t,presenceAffectsLayout:i,mode:s,onExitComplete:T?void 0:P,children:j},b)})})},De=e=>e;let Gm=De;function Fu(e){let t;return()=>(t===void 0&&(t=e()),t)}const or=(e,t,n)=>{const r=t-e;return r===0?1:(n-e)/r},yt=e=>e*1e3,xt=e=>e/1e3,X1={useManualTiming:!1};function Z1(e){let t=new Set,n=new Set,r=!1,i=!1;const s=new WeakSet;let o={delta:0,timestamp:0,isProcessing:!1};function a(c){s.has(c)&&(u.schedule(c),e()),c(o)}const u={schedule:(c,d=!1,f=!1)=>{const v=f&&r?t:n;return d&&s.add(c),v.has(c)||v.add(c),c},cancel:c=>{n.delete(c),s.delete(c)},process:c=>{if(o=c,r){i=!0;return}r=!0,[t,n]=[n,t],t.forEach(a),t.clear(),r=!1,i&&(i=!1,u.process(c))}};return u}const ts=[
+
+?{visualDuration:e,keyframes:[0,1],bounce:t}:e;let{restSpeed:r,restDelta:i}=n;const s=n.keyframes[0],o=n.keyframes[n.keyframes.length-1],a={done:!1,value:s},{stiffness:u,damping:c,mass:d,duration:f,velocity:h,isResolvedFromDuration:v}=t2({...n,velocity:-xt(n.velocity||0)}),y=h||0,x=c/(2*Math.sqrt(u*d)),k=o-s,m=xt(Math.sqrt(u/d)),p=Math.abs(k)<5;r||(r=p?q.restSpeed.granular:q.restSpeed.default),i||(i=p?q.restDelta.granular:q.restDelta.default);let g;if(x<1){const b=Al(m,x);g=T=>{const P=Math.exp(-x*m*T);return o-P*((y+x*m*k)/b*Math.sin(b*T)+k*Math.cos(b*T))}}else if(x===1)g=b=>o-Math.exp(-m*b)*(k+(y+m*k)*b);else{const b=m*Math.sqrt(x*x-1);g=T=>{const P=Math.exp(-x*m*T),S=Math.min(b*T,300);return o-P*((y+x*m*k)*Math.sinh(S)+b*k*Math.cosh(S))/b}}const j={calculatedDuration:v&&f||null,next:b=>{const T=g(b);if(v)a.done=b>=f;else{let P=0;x<1&&(P=b===0?yt(y):Yg(g,b,T));const S=Math.abs(P)<=r,A=Math.abs(o-T)<=i;a.done=S&&A}return a.value=a.done?o:T,a},toString:()=>{const b=Math.min(hg(j),jl),T=pg(P=>j.next(b*P).value,b,30);return b+
+
+}updateFinishedPromise(){this.currentFinishedPromise=new Promise(t=>{this.resolveFinishedPromise=t})}}const G=(e,t,n)=>e+(t-e)*n;function ca(e,t,n){return n<0&&(n+=1),n>1&&(n-=1),n<1/6?e+(t-e)*6*n:n<1/2?t:n<2/3?e+(t-e)*(2/3-n)*6:e}function Fk({hue:e,saturation:t,lightness:n,alpha:r}){e/=360,t/=100,n/=100;let i=0,s=0,o=0;if(!t)i=s=o=n;else{const a=n<.5?n*(1+t):n+t-n*t,u=2*n-a;i=ca(u,a,e+1/3),s=ca(u,a,e),o=ca(u,a,e-1/3)}return{red:Math.round(i*255),green:Math.round(s*255),blue:Math.round(o*255),alpha:r}}function qs(e,t){return n=>n>0?t:e}const da=(e,t,n)=>{const r=e*e,i=n*(t*t-r)+r;return i<0?0:Math.sqrt(i)},Bk=[Tl,dn,Bn],Uk=e=>Bk.find(t=>t.test(e));function pf(e){const t=Uk(e);if(!t)return!1;let n=t.parse(e);return t===Bn&&(n=Fk(n)),n}const mf=(e,t)=>{const n=pf(e),r=pf(t);if(!n||!r)return qs(e,t);const i={...n};return s=>(i.red=da(n.red,r.red,s),i.green=da(n.green,r.green,s),i.blue=da(n.blue,r.blue,s),i.alpha=G(n.alpha,r.alpha,s),dn.transform(i))},Kk=(e,t)=>n=>t(e(n)),Ei=(...e)=>e.reduce(Kk),El=new Set([
+
+],_w={useVisualState:tg({scrapeMotionValuesFromProps:cg,createRenderState:sg,onUpdate:({props:e,prevProps:t,current:n,renderState:r,latestValues:i})=>{if(!n)return;let s=!!e.drag;if(!s){for(const a in i)if(Tn.has(a)){s=!0;break}}if(!s)return;let o=!t;if(t)for(let a=0;a<tf.length;a++){const u=tf[a];e[u]!==t[u]&&(o=!0)}o&&W.read(()=>{Dw(n,r),W.render(()=>{qu(r,i,Zu(n.tagName),e.transformTemplate),lg(n,r)})})}})},Iw={useVisualState:tg({scrapeMotionValuesFromProps:Ju,createRenderState:Xu})};function dg(e,t,n){for(const r in t)!xe(t[r])&&!ug(r,n)&&(e[r]=t[r])}function Ow({transformTemplate:e},t){return w.useMemo(()=>{const n=Xu();return Qu(n,t,e),Object.assign({},n.vars,n.style)},[t])}function zw(e,t){const n=e.style||{},r={};return dg(r,n,e),Object.assign(r,Ow(e,t)),r}function Fw(e,t){const n={},r=zw(e,t);return e.drag&&e.dragListener!==!1&&(n.draggable=!1,r.userSelect=r.WebkitUserSelect=r.WebkitTouchCallout=
+
+),n}class dj extends Xt{constructor(t){super(t),this.removeGroupControls=De,this.removeListeners=De,this.controls=new uj(t)}mount(){const{dragControls:t}=this.node.getProps();t&&(this.removeGroupControls=t.subscribe(this.controls)),this.removeListeners=this.controls.addListeners()||De}unmount(){this.removeGroupControls(),this.removeListeners()}}const If=e=>(t,n)=>{e&&W.postRender(()=>e(t,n))};class fj extends Xt{constructor(){super(...arguments),this.removePointerDownListener=De}onPointerDown(t){this.session=new ev(t,this.createPanHandlers(),{transformPagePoint:this.node.getTransformPagePoint(),contextWindow:lv(this.node)})}createPanHandlers(){const{onPanSessionStart:t,onPanStart:n,onPan:r,onPanEnd:i}=this.node.getProps();return{onSessionStart:If(t),onStart:If(n),onMove:r,onEnd:(s,o)=>{delete this.session,i&&W.postRender(()=>i(s,o))}}}mount(){this.removePointerDownListener=Yr(this.node.current,
+
+,...a}){this.isStopped=!1,this.hasAttemptedResolve=!1,this.createdAt=dt.now(),this.options={autoplay:t,delay:n,type:r,repeat:i,repeatDelay:s,repeatType:o,...a},this.updateFinishedPromise()}calcStartTime(){return this.resolvedAt?this.resolvedAt-this.createdAt>zk?this.resolvedAt:this.createdAt:this.createdAt}get resolved(){return!this._resolved&&!this.hasAttemptedResolve&&Lk(),this._resolved}onKeyframesResolved(t,n){this.resolvedAt=dt.now(),this.hasAttemptedResolve=!0;const{name:r,type:i,velocity:s,delay:o,onComplete:a,onUpdate:u,isGenerator:c}=this.options;if(!c&&!Ik(t,r,i,s))if(o)this.options.duration=0;else{u&&u(No(t,this.options,n)),a&&a(),this.resolveFinishedPromise();return}const d=this.initPlayback(t,n);d!==!1&&(this._resolved={keyframes:t,finalKeyframe:n,...d},this.onPostResolved())}onPostResolved(){}then(t,n){return this.currentFinishedPromise.then(t,n)}flatten(){this.options.type=
+
+)return s2[e];return e};function o2(e,t,n){const r=[],i=n||Gg,s=e.length-1;for(let o=0;o<s;o++){let a=i(e[o],e[o+1]);if(t){const u=Array.isArray(t)?t[o]||De:t;a=Ei(u,a)}r.push(a)}return r}function a2(e,t,{clamp:n=!0,ease:r,mixer:i}={}){const s=e.length;if(Gm(s===t.length),s===1)return()=>t[0];if(s===2&&t[0]===t[1])return()=>t[1];const o=e[0]===e[1];e[0]>e[s-1]&&(e=[...e].reverse(),t=[...t].reverse());const a=o2(t,r,i),u=a.length,c=d=>{if(o&&d<e[0])return t[0];let f=0;if(u>1)for(;f<e.length-2&&!(d<e[f+1]);f++);const h=or(e[f],e[f+1],d);return a[f](h)};return n?d=>c(St(e[0],e[s-1],d)):c}function l2(e,t){const n=e[e.length-1];for(let r=1;r<=t;r++){const i=or(0,t,r);e.push(G(n,1,i))}}function u2(e){const t=[0];return l2(t,e.length-1),t}function c2(e,t){return e.map(n=>n*t)}function d2(e,t){return e.map(()=>t||qg).splice(0,e.length-1)}function Xs({duration:e=300,keyframes:t,times:n,ease:r=
+
+}const d=g2(a.owner.current,u,t,{...this.options,duration:r,times:i,ease:s});return d.startTime=c??this.calcStartTime(),this.pendingTimeline?(nf(d,this.pendingTimeline),this.pendingTimeline=void 0):d.onfinish=()=>{const{onComplete:f}=this.options;a.set(No(t,this.options,n)),f&&f(),this.cancel(),this.resolveFinishedPromise()},{animation:d,duration:r,times:i,type:o,ease:s,keyframes:t}}get duration(){const{resolved:t}=this;if(!t)return 0;const{duration:n}=t;return xt(n)}get time(){const{resolved:t}=this;if(!t)return 0;const{animation:n}=t;return xt(n.currentTime||0)}set time(t){const{resolved:n}=this;if(!n)return;const{animation:r}=n;r.currentTime=yt(t)}get speed(){const{resolved:t}=this;if(!t)return 1;const{animation:n}=t;return n.playbackRate}set speed(t){const{resolved:n}=this;if(!n)return;const{animation:r}=n;r.playbackRate=t}get state(){const{resolved:t}=this;if(!t)return
+
+?ve.test(e)?mf:Hk:qs}function Hg(e,t){const n=[...e],r=n.length,i=e.map((s,o)=>hc(s)(s,t[o]));return s=>{for(let o=0;o<r;o++)n[o]=i[o](s);return n}}function Hk(e,t){const n={...e,...t},r={};for(const i in n)e[i]!==void 0&&t[i]!==void 0&&(r[i]=hc(e[i])(e[i],t[i]));return i=>{for(const s in r)n[s]=r[s](i);return n}}function Gk(e,t){var n;const r=[],i={color:0,var:0,number:0};for(let s=0;s<t.values.length;s++){const o=t.types[s],a=e.indexes[o][i[o]],u=(n=e.values[a])!==null&&n!==void 0?n:0;r[s]=u,i[o]++}return r}const Yk=(e,t)=>{const n=Gt.createTransformer(t),r=xi(e),i=xi(t);return r.indexes.var.length===i.indexes.var.length&&r.indexes.color.length===i.indexes.color.length&&r.indexes.number.length>=i.indexes.number.length?El.has(e)&&!i.values.length||El.has(t)&&!r.values.length?Wk(e,t):Ei(Hg(Gk(r,i),i.values),n):qs(e,t)};function Gg(e,t,n){return typeof e==
+
+){const o=Hu(this.props,r,(n=this.presenceContext)===null||n===void 0?void 0:n.custom);o&&(i=o[t])}if(r&&i!==void 0)return i;const s=this.getBaseTargetFromProps(this.props,t);return s!==void 0&&!xe(s)?s:this.initialValues[t]!==void 0&&i===void 0?void 0:this.baseTarget[t]}on(t,n){return this.events[t]||(this.events[t]=new oc),this.events[t].add(n)}notify(t,...n){this.events[t]&&this.events[t].notify(...n)}}class xv extends hb{constructor(){super(...arguments),this.KeyframeResolver=Wg}sortInstanceNodePosition(t,n){return t.compareDocumentPosition(n)&2?1:-1}getBaseTargetFromProps(t,n){return t.style?t.style[n]:void 0}removeValueFromRenderState(t,{vars:n,style:r}){delete n[t],delete r[t]}handleChildMotionValue(){this.childSubscription&&(this.childSubscription(),delete this.childSubscription);const{children:t}=this.props;xe(t)&&(this.childSubscription=t.on(
+
++T}};return j}function vf({keyframes:e,velocity:t=0,power:n=.8,timeConstant:r=325,bounceDamping:i=10,bounceStiffness:s=500,modifyTarget:o,min:a,max:u,restDelta:c=.5,restSpeed:d}){const f=e[0],h={done:!1,value:f},v=S=>a!==void 0&&S<a||u!==void 0&&S>u,y=S=>a===void 0?u:u===void 0||Math.abs(a-S)<Math.abs(u-S)?a:u;let x=n*t;const k=f+x,m=o===void 0?k:o(k);m!==k&&(x=m-f);const p=S=>-x*Math.exp(-S/r),g=S=>m+p(S),j=S=>{const A=p(S),L=g(S);h.done=Math.abs(A)<=c,h.value=h.done?m:L};let b,T;const P=S=>{v(h.value)&&(b=S,T=Qg({keyframes:[h.value,y(h.value)],velocity:Yg(g,S,h.value),damping:i,stiffness:s,restDelta:c,restSpeed:d}))};return P(0),{calculatedDuration:null,next:S=>{let A=!1;return!T&&b===void 0&&(A=!0,j(S),P(S)),b!==void 0&&S>=b?T.next(S-b):(!A&&j(S),h)}}}const n2=Ni(.42,0,1,1),r2=Ni(0,0,.58,1),qg=Ni(.42,0,.58,1),i2=e=>Array.isArray(e)&&typeof e[0]!=
+
+;for(t in ar){const n=ar[t];if(!n)continue;const{isEnabled:r,Feature:i}=n;if(!this.features[t]&&i&&r(this.props)&&(this.features[t]=new i(this)),this.features[t]){const s=this.features[t];s.isMounted?s.update():(s.mount(),s.isMounted=!0)}}}triggerBuild(){this.build(this.renderState,this.latestValues,this.props)}measureViewportBox(){return this.current?this.measureInstanceViewportBox(this.current,this.props):J()}getStaticValue(t){return this.latestValues[t]}setStaticValue(t,n){this.latestValues[t]=n}update(t,n){(t.transformTemplate||this.props.transformTemplate)&&this.scheduleRender(),this.prevProps=this.props,this.props=t,this.prevPresenceContext=this.presenceContext,this.presenceContext=n;for(let r=0;r<uh.length;r++){const i=uh[r];this.propEventSubscriptions[i]&&(this.propEventSubscriptions[i](),delete this.propEventSubscriptions[i]);const s=
+
+),this.currentAnimation&&this.currentAnimation.stop(),this.resumingFrom&&this.resumingFrom.currentAnimation&&this.resumingFrom.currentAnimation.stop(),this.pendingAnimation&&(Ht(this.pendingAnimation),this.pendingAnimation=void 0),this.pendingAnimation=W.update(()=>{ws.hasAnimatedSinceResize=!0,this.currentAnimation=gj(0,Zf,{...o,onUpdate:a=>{this.mixTargetDelta(a),o.onUpdate&&o.onUpdate(a)},onComplete:()=>{o.onComplete&&o.onComplete(),this.completeAnimation()}}),this.resumingFrom&&(this.resumingFrom.currentAnimation=this.currentAnimation),this.pendingAnimation=void 0})}completeAnimation(){this.resumingFrom&&(this.resumingFrom.currentAnimation=void 0,this.resumingFrom.preserveOpacity=void 0);const o=this.getStack();o&&o.exitAnimationComplete(),this.resumingFrom=this.currentAnimation=this.animationValues=void 0,this.notifyListeners(
+
+)&&dw(f.current,n,i,v);const y=w.useRef(!1);w.useInsertionEffect(()=>{h&&y.current&&h.update(n,c)});const x=n[Zm],k=w.useRef(!!x&&!(!((s=window.MotionHandoffIsComplete)===null||s===void 0)&&s.call(window,x))&&((o=window.MotionHasOptimisedAnimation)===null||o===void 0?void 0:o.call(window,x)));return Hm(()=>{h&&(y.current=!0,window.MotionIsMounted=!0,h.updateFeatures(),Wu.render(h.render),k.current&&h.animationState&&h.animationState.animateChanges())}),w.useEffect(()=>{h&&(!k.current&&h.animationState&&h.animationState.animateChanges(),k.current&&(queueMicrotask(()=>{var m;(m=window.MotionHandoffMarkAsComplete)===null||m===void 0||m.call(window,x)}),k.current=!1))}),h}function dw(e,t,n,r){const{layoutId:i,layout:s,drag:o,dragConstraints:a,layoutScroll:u,layoutRoot:c}=t;e.projection=new n(e.latestValues,t[
+
+&&((f=this.getAxisMotionValue(d).animation)===null||f===void 0?void 0:f.play())}),{dragSnapToOrigin:c}=this.getProps();this.panSession=new ev(t,{onSessionStart:i,onStart:s,onMove:o,onSessionEnd:a,resumeAnimation:u},{transformPagePoint:this.visualElement.getTransformPagePoint(),dragSnapToOrigin:c,contextWindow:lv(this.visualElement)})}stop(t,n){const r=this.isDragging;if(this.cancel(),!r)return;const{velocity:i}=n;this.startAnimation(i);const{onDragEnd:s}=this.getProps();s&&W.postRender(()=>s(t,n))}cancel(){this.isDragging=!1;const{projection:t,animationState:n}=this.visualElement;t&&(t.isAnimationBlocked=!1),this.panSession&&this.panSession.end(),this.panSession=void 0;const{dragPropagation:r}=this.getProps();!r&&this.openDragLock&&(this.openDragLock(),this.openDragLock=null),n&&n.setActive(
+
+||!t?this.pause():this.state=this.pendingPlayState}tick(t,n=!1){const{resolved:r}=this;if(!r){const{keyframes:S}=this.options;return{done:!0,value:S[S.length-1]}}const{finalKeyframe:i,generator:s,mirroredGenerator:o,mapPercentToKeyframes:a,keyframes:u,calculatedDuration:c,totalDuration:d,resolvedDuration:f}=r;if(this.startTime===null)return s.next(0);const{delay:h,repeat:v,repeatType:y,repeatDelay:x,onUpdate:k}=this.options;this.speed>0?this.startTime=Math.min(this.startTime,t):this.speed<0&&(this.startTime=Math.min(t-d/this.speed,this.startTime)),n?this.currentTime=t:this.holdTime!==null?this.currentTime=this.holdTime:this.currentTime=Math.round(t-this.startTime)*this.speed;const m=this.currentTime-h*(this.speed>=0?1:-1),p=this.speed>=0?m<0:m>d;this.currentTime=Math.max(m,0),this.state===
+
+,{layout:r,snapshot:n,delta:u,layoutDelta:a,hasLayoutChanged:c,hasRelativeTargetChanged:d})}else if(e.isLead()){const{onExitComplete:r}=e.options;r&&r()}e.options.transition=void 0}function Dj(e){Ir&&an.totalNodes++,e.parent&&(e.isProjecting()||(e.isProjectionDirty=e.parent.isProjectionDirty),e.isSharedProjectionDirty||(e.isSharedProjectionDirty=!!(e.isProjectionDirty||e.parent.isProjectionDirty||e.parent.isSharedProjectionDirty)),e.isTransformDirty||(e.isTransformDirty=e.parent.isTransformDirty))}function _j(e){e.isProjectionDirty=e.isSharedProjectionDirty=e.isTransformDirty=!1}function Ij(e){e.clearSnapshot()}function Jf(e){e.clearMeasurements()}function Oj(e){e.isLayoutDirty=!1}function zj(e){const{visualElement:t}=e.options;t&&t.getProps().onBeforeLayoutMeasure&&t.notify(
+
+,...mr]);let xs;function nk(){xs=void 0}const dt={now:()=>(xs===void 0&&dt.set(ce.isProcessing||X1.useManualTiming?ce.timestamp:performance.now()),xs),set:e=>{xs=e,queueMicrotask(nk)}};function ic(e,t){e.indexOf(t)===-1&&e.push(t)}function sc(e,t){const n=e.indexOf(t);n>-1&&e.splice(n,1)}class oc{constructor(){this.subscriptions=[]}add(t){return ic(this.subscriptions,t),()=>sc(this.subscriptions,t)}notify(t,n,r){const i=this.subscriptions.length;if(i)if(i===1)this.subscriptions[0](t,n,r);else for(let s=0;s<i;s++){const o=this.subscriptions[s];o&&o(t,n,r)}}getSize(){return this.subscriptions.length}clear(){this.subscriptions.length=0}}function kg(e,t){return t?e*(1e3/t):0}const af=30,rk=e=>!isNaN(parseFloat(e));class ik{constructor(t,n={}){this.version=
+
+],J1=40;function Ym(e,t){let n=!1,r=!0;const i={delta:0,timestamp:0,isProcessing:!1},s=()=>n=!0,o=ts.reduce((m,p)=>(m[p]=Z1(s),m),{}),{read:a,resolveKeyframes:u,update:c,preRender:d,render:f,postRender:h}=o,v=()=>{const m=performance.now();n=!1,i.delta=r?1e3/60:Math.max(Math.min(m-i.timestamp,J1),1),i.timestamp=m,i.isProcessing=!0,a.process(i),u.process(i),c.process(i),d.process(i),f.process(i),h.process(i),i.isProcessing=!1,n&&t&&(r=!1,e(v))},y=()=>{n=!0,r=!0,i.isProcessing||e(v)};return{schedule:ts.reduce((m,p)=>{const g=o[p];return m[p]=(j,b=!1,T=!1)=>(n||y(),g.schedule(j,b,T)),m},{}),cancel:m=>{for(let p=0;p<ts.length;p++)o[ts[p]].cancel(m)},state:i,steps:o}}const{schedule:W,cancel:Ht,state:ce,steps:aa}=Ym(typeof requestAnimationFrame<
+
+?Be(f=>{const h=o?n.measuredBox[f]:n.layoutBox[f],v=Ie(h);h.min=r[f].min,h.max=h.min+v}):gv(s,n.layoutBox,r)&&Be(f=>{const h=o?n.measuredBox[f]:n.layoutBox[f],v=Ie(r[f]);h.max=h.min+v,e.relativeTarget&&!e.currentAnimation&&(e.isProjectionDirty=!0,e.relativeTarget[f].max=e.relativeTarget[f].min+v)});const a=Un();Qr(a,r,n.layoutBox);const u=Un();o?Qr(u,e.applyTransform(i,!0),n.measuredBox):Qr(u,r,n.layoutBox);const c=!fv(a);let d=!1;if(!e.resumeFrom){const f=e.getClosestProjectingParent();if(f&&!f.resumeFrom){const{snapshot:h,layout:v}=f;if(h&&v){const y=J();qr(y,n.layoutBox,h.layoutBox);const x=J();qr(x,r,v.layoutBox),hv(y,x)||(d=!0),f.options.layoutRoot&&(e.relativeTarget=x,e.relativeTargetOrigin=y,e.relativeParent=f)}}}e.notifyListeners(
+
+&&e.mix&&e.toValue),yw=e=>kl(e)?e[e.length-1]||0:e,xe=e=>!!(e&&e.getVelocity);function ys(e){const t=xe(e)?e.get():e;return vw(t)?t.toValue():t}function xw({scrapeMotionValuesFromProps:e,createRenderState:t,onUpdate:n},r,i,s){const o={latestValues:ww(r,i,s,e),renderState:t()};return n&&(o.onMount=a=>n({props:r,current:a,...o}),o.onUpdate=a=>n(a)),o}const tg=e=>(t,n)=>{const r=w.useContext(So),i=w.useContext(bo),s=()=>xw(e,t,r,i);return n?s():Iu(s)};function ww(e,t,n,r){const i={},s=r(e,{});for(const h in s)i[h]=ys(s[h]);let{initial:o,animate:a}=e;const u=Co(e),c=Xm(e);t&&c&&!u&&e.inherit!==!1&&(o===void 0&&(o=t.initial),a===void 0&&(a=t.animate));let d=n?n.initial===!1:!1;d=d||o===!1;const f=d?a:o;if(f&&typeof f!=
+
+,this.isSVGTag=!1,this.measureInstanceViewportBox=J}getBaseTargetFromProps(t,n){return t[n]}readValueFromInstance(t,n){if(Tn.has(n)){const r=dc(n);return r&&r.default||0}return n=ag.has(n)?n:Ku(n),t.getAttribute(n)}scrapeMotionValuesFromProps(t,n,r){return cg(t,n,r)}build(t,n,r){qu(t,n,this.isSVGTag,r.transformTemplate)}renderInstance(t,n,r,i){lg(t,n,r,i)}mount(t){this.isSVGTag=Zu(t.tagName),super.mount(t)}}const vb=(e,t)=>$u(e)?new gb(t):new mb(t,{allowProjection:e!==w.Fragment}),yb=Kw({...B2,...ab,...qj,...lb},vb),N=iw(yb);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var xb={xmlns:
+
+&&(this.suspendedScrollY=window.pageYOffset),this.measuredOrigin=lr[r](t.measureViewportBox(),window.getComputedStyle(t.current)),n[0]=this.measuredOrigin;const i=n[n.length-1];i!==void 0&&t.getValue(r,i).jump(i,!1)}measureEndState(){var t;const{element:n,name:r,unresolvedKeyframes:i}=this;if(!n||!n.current)return;const s=n.getValue(r);s&&s.jump(this.measuredOrigin,!1);const o=i.length-1,a=i[o];i[o]=lr[r](n.measureViewportBox(),window.getComputedStyle(n.current)),a!==null&&this.finalKeyframe===void 0&&(this.finalKeyframe=a),!((t=this.removedTransforms)===null||t===void 0)&&t.length&&this.removedTransforms.forEach(([u,c])=>{n.getValue(u).set(c)}),this.resolveNoneKeyframes()}}const hf=(e,t)=>t===
+
+,wk=/var\s*\(\s*--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)|#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\)|-?(?:\d+(?:\.\d+)?|\.\d+)/giu;function xi(e){const t=e.toString(),n=[],r={color:[],number:[],var:[]},i=[];let s=0;const a=t.replace(wk,u=>(ve.test(u)?(r.color.push(s),i.push(Vg),n.push(ve.parse(u))):u.startsWith(xk)?(r.var.push(s),i.push(yk),n.push(u)):(r.number.push(s),i.push(Rg),n.push(parseFloat(u))),++s,lf)).split(lf);return{values:n,split:a,indexes:r,types:i}}function Dg(e){return xi(e).values}function _g(e){const{split:t,types:n}=xi(e),r=t.length;return i=>{let s=
+
+)return;if(this.time){const{motionValue:c,onUpdate:d,onComplete:f,element:h,...v}=this.options,y=new pc({...v,keyframes:r,duration:i,type:s,ease:o,times:a,isGenerator:!0}),x=yt(this.time);c.setWithVelocity(y.sample(x-Zs).value,y.sample(x).value,Zs)}const{onStop:u}=this.options;u&&u(),this.cancel()}complete(){const{resolved:t}=this;t&&t.animation.finish()}cancel(){const{resolved:t}=this;t&&t.animation.cancel()}static supports(t){const{motionValue:n,name:r,repeatDelay:i,repeatType:s,damping:o,type:a}=t;if(!n||!n.owner||!(n.owner.current instanceof HTMLElement))return!1;const{onUpdate:u,transformTemplate:c}=n.owner.getProps();return v2()&&r&&m2.has(r)&&!u&&!c&&!i&&s!==
+
+),e.resetTransform()}function eh(e){e.finishAnimation(),e.targetDelta=e.relativeTarget=e.target=void 0,e.isProjectionDirty=!0}function Fj(e){e.resolveTargetDelta()}function Bj(e){e.calcProjection()}function Uj(e){e.resetSkewAndRotation()}function Kj(e){e.removeLeadSnapshot()}function th(e,t,n){e.translate=G(t.translate,0,n),e.scale=G(t.scale,1,n),e.origin=t.origin,e.originPoint=t.originPoint}function nh(e,t,n,r){e.min=G(t.min,n.min,r),e.max=G(t.max,n.max,r)}function Wj(e,t,n,r){nh(e.x,t.x,n.x,r),nh(e.y,t.y,n.y,r)}function $j(e){return e.animationValues&&e.animationValues.opacityExit!==void 0}const Hj={duration:.45,ease:[.4,0,.1,1]},rh=e=>typeof navigator<
+
+?!0:_l.current,this.parent&&this.parent.children.add(this),this.update(this.props,this.presenceContext)}unmount(){lh.delete(this.current),this.projection&&this.projection.unmount(),Ht(this.notifyUpdate),Ht(this.render),this.valueSubscriptions.forEach(t=>t()),this.valueSubscriptions.clear(),this.removeFromVariantTree&&this.removeFromVariantTree(),this.parent&&this.parent.children.delete(this);for(const t in this.events)this.events[t].clear();for(const t in this.features){const n=this.features[t];n&&(n.unmount(),n.isMounted=!1)}this.current=null}bindToMotionValue(t,n){this.valueSubscriptions.has(t)&&this.valueSubscriptions.get(t)();const r=Tn.has(t),i=n.on(
+
+)),{useGlobalTarget:this.node.props.globalTapTarget}))}unmount(){}}const Dl=new WeakMap,xa=new WeakMap,eb=e=>{const t=Dl.get(e.target);t&&t(e)},tb=e=>{e.forEach(eb)};function nb({root:e,...t}){const n=e||document;xa.has(n)||xa.set(n,{});const r=xa.get(n),i=JSON.stringify(t);return r[i]||(r[i]=new IntersectionObserver(tb,{root:e,...t})),r[i]}function rb(e,t,n){const r=nb(t);return Dl.set(e,n),r.observe(e),()=>{Dl.delete(e),r.unobserve(e)}}const ib={some:0,all:1};class sb extends Xt{constructor(){super(...arguments),this.hasEnteredView=!1,this.isInView=!1}startObserver(){this.unmount();const{viewport:t={}}=this.node.getProps(),{root:n,margin:r,amount:i=
+
+,initialPromotionConfig:r,layoutScroll:u,layoutRoot:c})}function eg(e){if(e)return e.options.allowProjection!==!1?e.projection:eg(e.parent)}function fw({preloadedFeatures:e,createVisualElement:t,useRender:n,useVisualState:r,Component:i}){var s,o;e&&ew(e);function a(c,d){let f;const h={...w.useContext(Ou),...c,layoutId:hw(c)},{isStatic:v}=h,y=ow(c),x=r(c,v);if(!v&&zu){pw();const k=mw(h);f=k.MeasureLayout,y.visualElement=cw(i,x,h,t,k.ProjectionNode)}return l.jsxs(So.Provider,{value:y,children:[f&&y.visualElement?l.jsx(f,{visualElement:y.visualElement,...h}):null,n(i,c,lw(x,y.visualElement,d),x,v,y.visualElement)]})}a.displayName=`motion.${typeof i==
+
+,this.canTrackVelocity=null,this.events={},this.updateAndNotify=(r,i=!0)=>{const s=dt.now();this.updatedAt!==s&&this.setPrevFrameValue(),this.prev=this.current,this.setCurrent(r),this.current!==this.prev&&this.events.change&&this.events.change.notify(this.current),i&&this.events.renderRequest&&this.events.renderRequest.notify(this.current)},this.hasAnimated=!1,this.setCurrent(t),this.owner=n.owner}setCurrent(t){this.current=t,this.updatedAt=dt.now(),this.canTrackVelocity===null&&t!==void 0&&(this.canTrackVelocity=rk(this.current))}setPrevFrameValue(t=this.current){this.prevFrameValue=t,this.prevUpdatedAt=this.updatedAt}onChange(t){return this.on(
+
+});class G1 extends w.Component{getSnapshotBeforeUpdate(t){const n=this.props.childRef.current;if(n&&t.isPresent&&!this.props.isPresent){const r=this.props.sizeRef.current;r.height=n.offsetHeight||0,r.width=n.offsetWidth||0,r.top=n.offsetTop,r.left=n.offsetLeft}return null}componentDidUpdate(){}render(){return this.props.children}}function Y1({children:e,isPresent:t}){const n=w.useId(),r=w.useRef(null),i=w.useRef({width:0,height:0,top:0,left:0}),{nonce:s}=w.useContext(Ou);return w.useInsertionEffect(()=>{const{width:o,height:a,top:u,left:c}=i.current;if(t||!r.current||!o||!a)return;r.current.dataset.motionPopId=n;const d=document.createElement(
+
+,e),d=n!==w.Fragment?{...c,...u,ref:i}:{},{children:f}=r,h=w.useMemo(()=>xe(f)?f.get():f,[f]);return w.createElement(n,{...d,children:h})}}function Kw(e,t){return function(r,{forwardMotionProps:i}={forwardMotionProps:!1}){const o={...$u(r)?_w:Iw,preloadedFeatures:e,useRender:Uw(i),createVisualElement:t,Component:r};return fw(o)}}function fg(e,t){if(!Array.isArray(t))return!1;const n=t.length;if(n!==e.length)return!1;for(let r=0;r<n;r++)if(t[r]!==e[r])return!1;return!0}function Po(e,t,n){const r=e.getProps();return Hu(r,t,n!==void 0?n:r.custom,e)}const Ww=Fu(()=>window.ScrollTimeline!==void 0);class $w{constructor(t){this.stop=()=>this.runAll(
+
+,!1)}shouldComponentUpdate(t){return!P1(t,this.props)}componentDidUpdate(){this.emitChange()}componentWillUnmount(){const{helmetInstances:t}=this.props.context;t.remove(this),this.emitChange()}emitChange(){const{helmetInstances:t,setHelmet:n}=this.props.context;let r=null;const i=V1(t.get().map(s=>{const o={...s.props};return delete o.context,o}));Wm.canUseDOM?$1(i):yl&&(r=yl(i)),n(r)}init(){if(this.rendered)return;this.rendered=!0;const{helmetInstances:t}=this.props.context;t.add(this),this.emitChange()}render(){return this.init(),null}},wa,H1=(wa=class extends w.Component{shouldComponentUpdate(e){return!b1($d(this.props,
+
+);if(ak(n))return n.add(t)}function jg(e){return e.props[Zm]}const bg=(e,t,n)=>(((1-3*n+3*t)*e+(3*n-6*t))*e+3*t)*e,lk=1e-7,uk=12;function ck(e,t,n,r,i){let s,o,a=0;do o=t+(n-t)/2,s=bg(o,r,i)-e,s>0?n=o:t=o;while(Math.abs(s)>lk&&++a<uk);return o}function Ni(e,t,n,r){if(e===t&&n===r)return De;const i=s=>ck(s,0,1,e,n);return s=>s===0||s===1?s:bg(i(s),t,r)}const Sg=e=>t=>t<=.5?e(2*t)/2:(2-e(2*(1-t)))/2,Tg=e=>t=>1-e(1-t),Cg=Ni(.33,1.53,.69,.99),ac=Tg(Cg),Pg=Sg(ac),Ng=e=>(e*=2)<1?.5*ac(e):.5*(2-Math.pow(2,-10*(e-1))),lc=e=>1-Math.sin(Math.acos(e)),Eg=Tg(lc),Ag=Sg(lc),Mg=e=>/^0[^.\s]+$/u.test(e);function dk(e){return typeof e==
+
+,({delta:u,hasLayoutChanged:c})=>{this.isDragging&&c&&(Be(d=>{const f=this.getAxisMotionValue(d);f&&(this.originPoint[d]+=u[d].translate,f.set(f.get()+u[d].translate))}),this.visualElement.render())});return()=>{o(),n(),s(),a&&a()}}getProps(){const t=this.visualElement.getProps(),{drag:n=!1,dragDirectionLock:r=!1,dragPropagation:i=!1,dragConstraints:s=!1,dragElastic:o=Ll,dragMomentum:a=!0}=t;return{...t,drag:n,dragDirectionLock:r,dragPropagation:i,dragConstraints:s,dragElastic:o,dragMomentum:a}}}function rs(e,t,n){return(t===!0||t===e)&&(n===null||n===e)}function cj(e,t=10){let n=null;return Math.abs(e.y)>t?n=
+
+)):e[a]=c}(t.rotate||n.rotate)&&(e.rotate=G(t.rotate||0,n.rotate||0,r))}function Bf(e,t){return e[t]!==void 0?e[t]:e.borderRadius}const bj=dv(0,.5,Eg),Sj=dv(.5,.95,De);function dv(e,t,n){return r=>r<e?0:r>t?1:n(or(e,t,r))}function Uf(e,t){e.min=t.min,e.max=t.max}function Fe(e,t){Uf(e.x,t.x),Uf(e.y,t.y)}function Kf(e,t){e.translate=t.translate,e.scale=t.scale,e.originPoint=t.originPoint,e.origin=t.origin}function Wf(e,t,n,r,i){return e-=t,e=Js(e,1/n,r),i!==void 0&&(e=Js(e,1/i,r)),e}function Tj(e,t=0,n=1,r=.5,i,s=e,o=e){if(ct.test(t)&&(t=parseFloat(t),t=G(o.min,o.max,t/100)-o.min),typeof t!=
+
+&&T);return P&&i!==void 0&&(b.value=No(u,this.options,i)),k&&k(b.value),P&&this.finish(),b}get duration(){const{resolved:t}=this;return t?xt(t.calculatedDuration):0}get time(){return xt(this.currentTime)}set time(t){t=yt(t),this.currentTime=t,this.holdTime!==null||this.speed===0?this.holdTime=t:this.driver&&(this.startTime=this.driver.now()-t/this.speed)}get speed(){return this.playbackSpeed}set speed(t){const n=this.playbackSpeed!==t;this.playbackSpeed=t,n&&(this.time=xt(this.currentTime))}play(){if(this.resolver.isScheduled||this.resolver.resume(),!this._resolved){this.pendingPlayState=
+
+,({delta:f,hasLayoutChanged:h,hasRelativeTargetChanged:v,layout:y})=>{if(this.isTreeAnimationBlocked()){this.target=void 0,this.relativeTarget=void 0;return}const x=this.options.transition||d.getDefaultTransition()||Hj,{onLayoutAnimationStart:k,onLayoutAnimationComplete:m}=d.getProps(),p=!this.targetLayout||!hv(this.targetLayout,y)||v,g=!h&&v;if(this.options.layoutRoot||this.resumeFrom&&this.resumeFrom.instance||g||h&&(p||!this.currentAnimation)){this.resumeFrom&&(this.resumingFrom=this.resumeFrom,this.resumingFrom.resumingFrom=void 0),this.setAnimationOrigin(f,g);const j={...ec(x,
+
+)]}function iv({top:e,left:t,right:n,bottom:r}){return{x:{min:t,max:n},y:{min:e,max:r}}}function ij({x:e,y:t}){return{top:t.min,right:e.max,bottom:t.max,left:e.min}}function sj(e,t){if(!t)return e;const n=t({x:e.left,y:e.top}),r=t({x:e.right,y:e.bottom});return{top:n.y,left:n.x,bottom:r.y,right:r.x}}function ma(e){return e===void 0||e===1}function Rl({scale:e,scaleX:t,scaleY:n}){return!ma(e)||!ma(t)||!ma(n)}function on(e){return Rl(e)||sv(e)||e.z||e.rotate||e.rotateX||e.rotateY||e.skewX||e.skewY}function sv(e){return Lf(e.x)||Lf(e.y)}function Lf(e){return e&&e!==
+
+}){const i=i2(r)?r.map(yf):yf(r),s={done:!1,value:t[0]},o=c2(n&&n.length===t.length?n:u2(t),e),a=a2(o,t,{ease:Array.isArray(i)?i:d2(t,i)});return{calculatedDuration:e,next:u=>(s.value=a(u),s.done=u>=e,s)}}const f2=e=>{const t=({timestamp:n})=>e(n);return{start:()=>W.update(t,!0),stop:()=>Ht(t),now:()=>ce.isProcessing?ce.timestamp:dt.now()}},h2={decay:vf,inertia:vf,tween:Xs,keyframes:Xs,spring:Qg},p2=e=>e/100;class pc extends $g{constructor(t){super(t),this.holdTime=null,this.cancelTime=null,this.currentTime=0,this.playbackSpeed=1,this.pendingPlayState=
+
+}function Js(e,t,n){const r=e-n,i=t*r;return n+i}function Rf(e,t,n,r,i){return i!==void 0&&(e=Js(e,i,r)),Js(e,n,r)+t}function Vl(e,t=0,n=1,r,i){e.min=Rf(e.min,t,n,r,i),e.max=Rf(e.max,t,n,r,i)}function ov(e,{x:t,y:n}){Vl(e.x,t.translate,t.scale,t.originPoint),Vl(e.y,n.translate,n.scale,n.originPoint)}const Vf=.999999999999,Df=1.0000000000001;function oj(e,t,n,r=!1){const i=n.length;if(!i)return;t.x=t.y=1;let s,o;for(let a=0;a<i;a++){s=n[a],o=s.projectionDelta;const{visualElement:u}=s.options;u&&u.props.style&&u.props.style.display===
+
+){let a=!!(this.options.layoutScroll&&this.instance);if(this.scroll&&this.scroll.animationId===this.root.animationId&&this.scroll.phase===o&&(a=!1),a){const u=r(this.instance);this.scroll={animationId:this.root.animationId,phase:o,isRoot:u,offset:n(this.instance),wasRoot:this.scroll?this.scroll.isRoot:u}}}resetTransform(){if(!i)return;const o=this.isLayoutDirty||this.shouldResetTransform||this.options.alwaysMeasureLayout,a=this.projectionDelta&&!fv(this.projectionDelta),u=this.getTransformTemplate(),c=u?u(this.latestValues,
+
+,this.hasProjected=!1),x}const h=f.animationValues||f.latestValues;this.applyTransformsToTarget(),c.transform=Aj(this.projectionDeltaWithTransform,this.treeScale,h),d&&(c.transform=d(h,c.transform));const{x:v,y}=this.projectionDelta;c.transformOrigin=`${v.origin*100}% ${y.origin*100}% 0`,f.animationValues?c.opacity=f===this?(u=(a=h.opacity)!==null&&a!==void 0?a:this.latestValues.opacity)!==null&&u!==void 0?u:1:this.preserveOpacity?this.latestValues.opacity:h.opacityExit:c.opacity=f===this?h.opacity!==void 0?h.opacity:
+
+;const i=e.x.translate/t.x,s=e.y.translate/t.y,o=(n==null?void 0:n.z)||0;if((i||s||o)&&(r=`translate3d(${i}px, ${s}px, ${o}px) `),(t.x!==1||t.y!==1)&&(r+=`scale(${1/t.x}, ${1/t.y}) `),n){const{transformPerspective:c,rotate:d,rotateX:f,rotateY:h,skewX:v,skewY:y}=n;c&&(r=`perspective(${c}px) ${r}`),d&&(r+=`rotate(${d}deg) `),f&&(r+=`rotateX(${f}deg) `),h&&(r+=`rotateY(${h}deg) `),v&&(r+=`skewX(${v}deg) `),y&&(r+=`skewY(${y}deg) `)}const a=e.x.scale*t.x,u=e.y.scale*t.y;return(a!==1||u!==1)&&(r+=`scale(${a}, ${u})`),r||
+
+?(f=e.presenceContext)===null||f===void 0?void 0:f.custom:void 0);if(h){const{transition:v,transitionEnd:y,...x}=h;c={...c,...x,...y}}return c};function s(u){t=u(e)}function o(u){const{props:c}=e,d=Jg(e.parent)||{},f=[],h=new Set;let v={},y=1/0;for(let k=0;k<V2;k++){const m=R2[k],p=n[m],g=c[m]!==void 0?c[m]:d[m],j=gi(g),b=m===u?p.isActive:null;b===!1&&(y=k);let T=g===d[m]&&g!==c[m]&&j;if(T&&r&&e.manuallyAnimateOnMount&&(T=!1),p.protectedKeys={...v},!p.isActive&&b===null||!g&&!p.prevProp||To(g)||typeof g==
+
+),t=()=>_l.current=e.matches;e.addListener(t),t()}else _l.current=!1}const cb=[...Kg,ve,Gt],db=e=>cb.find(Ug(e)),lh=new WeakMap;function fb(e,t,n){for(const r in t){const i=t[r],s=n[r];if(xe(i))e.addValue(r,i);else if(xe(s))e.addValue(r,yi(i,{owner:e}));else if(s!==i)if(e.hasValue(r)){const o=e.getValue(r);o.liveStyle===!0?o.jump(i):o.hasAnimated||o.set(i)}else{const o=e.getStaticValue(r);e.addValue(r,yi(o!==void 0?o:i,{owner:e}))}}for(const r in n)t[r]===void 0&&e.removeValue(r);return t}const uh=[
+
+];function gf(e,t){return t.some(n=>e[n]!==void 0)}function t2(e){let t={velocity:q.velocity,stiffness:q.stiffness,damping:q.damping,mass:q.mass,isResolvedFromDuration:!1,...e};if(!gf(e,e2)&&gf(e,Jk))if(e.visualDuration){const n=e.visualDuration,r=2*Math.PI/(n*1.2),i=r*r,s=2*St(.05,1,1-(e.bounce||0))*Math.sqrt(i);t={...t,mass:q.mass,stiffness:i,damping:s}}else{const n=qk(e);t={...t,...n,mass:q.mass},t.isResolvedFromDuration=!0}return t}function Qg(e=q.visualDuration,t=q.bounce){const n=typeof e!=
+
+];class hb{scrapeMotionValuesFromProps(t,n,r){return{}}constructor({parent:t,props:n,presenceContext:r,reducedMotionConfig:i,blockInitialAnimation:s,visualState:o},a={}){this.current=null,this.children=new Set,this.isVariantNode=!1,this.isControllingVariants=!1,this.shouldReduceMotion=null,this.values=new Map,this.KeyframeResolver=fc,this.features={},this.valueSubscriptions=new Map,this.prevMotionValues={},this.events={},this.propEventSubscriptions={},this.notifyUpdate=()=>this.notify(
+
+,t)})}const L2=Uu.length;function Jg(e){if(!e)return;if(!e.isControllingVariants){const n=e.parent?Jg(e.parent)||{}:{};return e.props.initial!==void 0&&(n.initial=e.props.initial),n}const t={};for(let n=0;n<L2;n++){const r=Uu[n],i=e.props[r];(gi(i)||i===!1)&&(t[r]=i)}return t}const R2=[...Bu].reverse(),V2=Bu.length;function D2(e){return t=>Promise.all(t.map(({animation:n,options:r})=>M2(e,n,r)))}function _2(e){let t=D2(e),n=wf(),r=!0;const i=u=>(c,d)=>{var f;const h=Po(e,d,u===
+
+:n=this.flattenArrayTypeChildren(r,n,o,i);break;default:t=this.mapObjectTypeChildren(r,t,o,i);break}}),this.mapArrayTypeChildrenToProps(n,t)}render(){const{children:e,...t}=this.props;let n={...t},{helmetData:r}=t;if(e&&(n=this.mapChildrenToProps(e,n)),r&&!(r instanceof xl)){const i=r;r=new xl(i.context,!0),delete n.helmetData}return r?Pe.createElement(Gd,{...n,context:r.value}):Pe.createElement(Km.Consumer,null,i=>Pe.createElement(Gd,{...n,context:i}))}},ft(wa,
+
++Ku(uw),{schedule:Wu}=Ym(queueMicrotask,!1),Jm=w.createContext({});function cw(e,t,n,r,i){var s,o;const{visualElement:a}=w.useContext(So),u=w.useContext(Qm),c=w.useContext(bo),d=w.useContext(Ou).reducedMotion,f=w.useRef(null);r=r||u.renderer,!f.current&&r&&(f.current=r(e,{visualState:t,parent:a,props:n,presenceContext:c,blockInitialAnimation:c?c.initial===!1:!1,reducedMotionConfig:d}));const h=f.current,v=w.useContext(Jm);h&&!h.projection&&i&&(h.type===
+
+||R.test(e);function jj(e,t,n,r,i,s){i?(e.opacity=G(0,n.opacity!==void 0?n.opacity:1,bj(r)),e.opacityExit=G(t.opacity!==void 0?t.opacity:1,0,Sj(r))):s&&(e.opacity=G(t.opacity!==void 0?t.opacity:1,n.opacity!==void 0?n.opacity:1,r));for(let o=0;o<kj;o++){const a=`border${cv[o]}Radius`;let u=Bf(t,a),c=Bf(n,a);if(u===void 0&&c===void 0)continue;u||(u=0),c||(c=0),u===0||c===0||Ff(u)===Ff(c)?(e[a]=Math.max(G(zf(u),zf(c),r),0),(ct.test(c)||ct.test(u))&&(e[a]+=
+
+}}const Xg={anticipate:Ng,backInOut:Pg,circInOut:Ag};function k2(e){return e in Xg}class xf extends $g{constructor(t){super(t);const{name:n,motionValue:r,element:i,keyframes:s}=this.options;this.resolver=new Wg(s,(o,a)=>this.onKeyframesResolved(o,a),n,r,i),this.resolver.scheduleResolve()}initPlayback(t,n){let{duration:r=300,times:i,ease:s,type:o,motionValue:a,name:u,startTime:c}=this.options;if(!a.owner||!a.owner.current)return!1;if(typeof s==
+
+,t),measureScroll:()=>({x:document.documentElement.scrollLeft||document.body.scrollLeft,y:document.documentElement.scrollTop||document.body.scrollTop}),checkIsScrollRoot:()=>!0}),ya={current:void 0},vv=mv({measureScroll:e=>({x:e.scrollLeft,y:e.scrollTop}),defaultParent:()=>{if(!ya.current){const e=new Qj({});e.mount(window),e.setOptions({layoutScroll:!0}),ya.current=e}return ya.current},resetTransform:(e,t)=>{e.style.transform=t!==void 0?t:
+
+,{setHelmet:e=>{this.context.helmet=e},helmetInstances:{get:()=>this.canUseDOM?Ji:this.instances,add:e=>{(this.canUseDOM?Ji:this.instances).push(e)},remove:e=>{const t=(this.canUseDOM?Ji:this.instances).indexOf(e);(this.canUseDOM?Ji:this.instances).splice(t,1)}}});this.context=e,this.canUseDOM=t||!1,t||(e.helmet=yl({baseTag:[],bodyAttributes:{},htmlAttributes:{},linkTags:[],metaTags:[],noscriptTags:[],scriptTags:[],styleTags:[],title:
+
+?document.querySelector(e):e,IT=async(e,t,n,r)=>{const i=bc(r),s=i.publicKey||de.publicKey,o=i.blockHeadless||de.blockHeadless,a=de.storageProvider||i.storageProvider,u={...de.blockList,...i.blockList},c={...de.limitRate,...i.limitRate};if(o&&Rv(navigator))return Promise.reject(Vv());const d=_T(n);Lv(s,e,t),DT(d);const f=new FormData(d);return Dv(u,f)?Promise.reject(_v()):await Iv(location.pathname,c,a)?Promise.reject(Ov()):(f.append(
+
+,...Bu];function Co(e){return To(e.animate)||Uu.some(t=>gi(e[t]))}function Xm(e){return!!(Co(e)||e.variants)}function sw(e,t){if(Co(e)){const{initial:n,animate:r}=e;return{initial:n===!1||gi(n)?n:void 0,animate:gi(r)?r:void 0}}return e.inherit!==!1?t:{}}function ow(e){const{initial:t,animate:n}=sw(e,w.useContext(So));return w.useMemo(()=>({initial:t,animate:n}),[qd(t),qd(n)])}function qd(e){return Array.isArray(e)?e.join(
+
+?this.lastMoveEventInfo:ha(h,this.transformPagePoint),this.history);this.startEvent&&v&&v(f,k),y&&y(f,k)},!rc(t))return;this.dragSnapToOrigin=s,this.handlers=n,this.transformPagePoint=r,this.contextWindow=i||window;const o=Ai(t),a=ha(o,this.transformPagePoint),{point:u}=a,{timestamp:c}=ce;this.history=[{...u,timestamp:c}];const{onSessionStart:d}=n;d&&d(t,pa(a,this.history)),this.removeListeners=Ei(Yr(this.contextWindow,
+
+?(r=e.presenceContext)===null||r===void 0?void 0:r.custom:void 0);let{transition:s=e.getDefaultTransition()||{}}=i||{};n.transitionOverride&&(s=n.transitionOverride);const o=i?()=>Promise.all(Zg(e,i,n)):()=>Promise.resolve(),a=e.variantChildren&&e.variantChildren.size?(c=0)=>{const{delayChildren:d=0,staggerChildren:f,staggerDirection:h}=s;return E2(e,t,d+c,f,h,n)}:()=>Promise.resolve(),{when:u}=s;if(u){const[c,d]=u===
+
+)return;this.teardown();const{onStop:u}=this.options;u&&u()};const{name:n,motionValue:r,element:i,keyframes:s}=this.options,o=(i==null?void 0:i.KeyframeResolver)||fc,a=(u,c)=>this.onKeyframesResolved(u,c);this.resolver=new o(s,a,n,r,i),this.resolver.scheduleResolve()}flatten(){super.flatten(),this._resolved&&Object.assign(this._resolved,this.initPlayback(this._resolved.keyframes))}initPlayback(t){const{type:n=
+
+),c}clearSnapshot(){this.resumeFrom=this.snapshot=void 0}resetTree(){this.root.nodes.forEach(o=>{var a;return(a=o.currentAnimation)===null||a===void 0?void 0:a.stop()}),this.root.nodes.forEach(Jf),this.root.sharedNodes.clear()}}}function Rj(e){e.updateLayout()}function Vj(e){var t;const n=((t=e.resumeFrom)===null||t===void 0?void 0:t.snapshot)||e.snapshot;if(e.isLead()&&e.layout&&n&&e.hasListeners(
+
+}`),e.tabIndex===void 0&&(e.onTap||e.onTapStart||e.whileTap)&&(n.tabIndex=0),n.style=r,n}function Bw(e,t,n,r){const i=w.useMemo(()=>{const s=sg();return qu(s,t,Zu(r),e.transformTemplate),{...s.attrs,style:{...s.style}}},[t]);if(e.style){const s={};dg(s,e.style,e),i.style={...s,...i.style}}return i}function Uw(e=!1){return(n,r,i,{latestValues:s},o)=>{const u=($u(n)?Bw:Fw)(r,s,o,n),c=rw(r,typeof n==
+
+}const yj=(e,t)=>e.depth-t.depth;class xj{constructor(){this.children=[],this.isDirty=!1}add(t){ic(this.children,t),this.isDirty=!0}remove(t){sc(this.children,t),this.isDirty=!0}forEach(t){this.isDirty&&this.children.sort(yj),this.isDirty=!1,this.children.forEach(t)}}function wj(e,t){const n=dt.now(),r=({timestamp:i})=>{const s=i-n;s>=t&&(Ht(r),e(s-t))};return W.read(r,!0),()=>Ht(r)}const cv=[
+
+),`Helmet expects a string as a child of <${e.type}>. Did you forget to wrap your children in braces? ( <${e.type}>{\`\`}</${e.type}> ) Refer to our API for more information.`),!0}mapChildrenToProps(e,t){let n={};return Pe.Children.forEach(e,r=>{if(!r||!r.props)return;const{children:i,...s}=r.props,o=Object.keys(s).reduce((u,c)=>(u[N1[c]||c]=s[c],u),{});let{type:a}=r;switch(typeof a==
+
+,o,c,this.animationValues);for(let d=0;d<ga.length;d++)va(`rotate${ga[d]}`,o,c,this.animationValues),va(`skew${ga[d]}`,o,c,this.animationValues);o.render();for(const d in c)o.setStaticValue(d,c[d]),this.animationValues&&(this.animationValues[d]=c[d]);o.scheduleRender()}getProjectionStyles(o){var a,u;if(!this.instance||this.isSVG)return;if(!this.isVisible)return Mj;const c={visibility:
+
+;const{animation:n}=t;return n.playState}get startTime(){const{resolved:t}=this;if(!t)return null;const{animation:n}=t;return n.startTime}attachTimeline(t){if(!this._resolved)this.pendingTimeline=t;else{const{resolved:n}=this;if(!n)return De;const{animation:r}=n;nf(r,t)}return De}play(){if(this.isStopped)return;const{resolved:t}=this;if(!t)return;const{animation:n}=t;n.playState===
+
+&&(e=l.jsx(Y1,{isPresent:n,children:e})),l.jsx(bo.Provider,{value:d,children:e})};function q1(){return new Map}function $m(e=!0){const t=w.useContext(bo);if(t===null)return[!0,null];const{isPresent:n,onExitComplete:r,register:i}=t,s=w.useId();w.useEffect(()=>{e&&i(s)},[e]);const o=w.useCallback(()=>e&&r&&r(s),[s,r,e]);return!n&&r?[!1,o]:[!0]}const es=e=>e.key||
+
+),VT=async(e,t,n,r)=>{const i=bc(r),s=i.publicKey||de.publicKey,o=i.blockHeadless||de.blockHeadless,a=i.storageProvider||de.storageProvider,u={...de.blockList,...i.blockList},c={...de.limitRate,...i.limitRate};return o&&Rv(navigator)?Promise.reject(Vv()):(Lv(s,e,t),NT(n),n&&Dv(u,n)?Promise.reject(_v()):await Iv(location.pathname,c,a)?Promise.reject(Ov()):Mv(
+
+,t=>this.onPointerDown(t))}update(){this.session&&this.session.updateHandlers(this.createPanHandlers())}unmount(){this.removePointerDownListener(),this.session&&this.session.end()}}const ws={hasAnimatedSinceResize:!0,hasEverUpdated:!1};function Of(e,t){return t.max===t.min?0:e/(t.max-t.min)*100}const Er={correct:(e,t)=>{if(!t.target)return e;if(typeof e==
+
+,this.scheduleRender);let o;window.MotionCheckAppearSync&&(o=window.MotionCheckAppearSync(this,t,n)),this.valueSubscriptions.set(t,()=>{i(),s(),o&&o(),n.owner&&n.stop()})}sortNodePosition(t){return!this.current||!this.sortInstanceNodePosition||this.type!==t.type?0:this.sortInstanceNodePosition(this.current,t.current)}updateFeatures(){let t=
+
+,d)},y={},x={};Object.keys(v).forEach(k=>{const{newTags:m,oldTags:p}=v[k];m.length&&(y[k]=m),p.length&&(x[k]=v[k].oldTags)}),t&&t(),u(e,y,x)},Nr=null,W1=e=>{Nr&&cancelAnimationFrame(Nr),e.defer?Nr=requestAnimationFrame(()=>{Hd(e,()=>{Nr=null})}):(Hd(e),Nr=null)},$1=W1,Gd=class extends w.Component{constructor(){super(...arguments);ft(this,
+
+)?b2(t[1]):j2:T2;function P2({when:e,delay:t,delayChildren:n,staggerChildren:r,staggerDirection:i,repeat:s,repeatType:o,repeatDelay:a,from:u,elapsed:c,...d}){return!!Object.keys(d).length}const mc=(e,t,n,r={},i,s)=>o=>{const a=ec(r,e)||{},u=a.delay||r.delay||0;let{elapsed:c=0}=r;c=c-yt(u);let d={keyframes:Array.isArray(n)?n:[null,n],ease:
+
+):e}},Ck={...Yu,color:ve,backgroundColor:ve,outlineColor:ve,fill:ve,stroke:ve,borderColor:ve,borderTopColor:ve,borderRightColor:ve,borderBottomColor:ve,borderLeftColor:ve,filter:Cl,WebkitFilter:Cl},dc=e=>Ck[e];function Ig(e,t){let n=dc(e);return n!==Cl&&(n=Gt),n.getAnimatableNone?n.getAnimatableNone(t):void 0}const Pk=new Set([
+
+:return{cssText:t};default:throw new Error(`<${e.type} /> elements are self-closing and can not contain children. Refer to our API for more information.`)}}flattenArrayTypeChildren(e,t,n,r){return{...t,[e.type]:[...t[e.type]||[],{...n,...this.mapNestedChildrenToProps(e,r)}]}}mapObjectTypeChildren(e,t,n,r){switch(e.type){case
+
+,propagate:o=!1})=>{const[a,u]=$m(o),c=w.useMemo(()=>Yd(e),[e]),d=o&&!a?[]:c.map(es),f=w.useRef(!0),h=w.useRef(c),v=Iu(()=>new Map),[y,x]=w.useState(c),[k,m]=w.useState(c);Hm(()=>{f.current=!1,h.current=c;for(let j=0;j<k.length;j++){const b=es(k[j]);d.includes(b)?v.delete(b):v.get(b)!==!0&&v.set(b,!1)}},[k,d.length,d.join(
+
+,r.root&&r.root.updateScroll(),r.updateLayout(),this.resolveConstraints(),Be(o=>{if(!rs(o,t,null))return;const a=this.getAxisMotionValue(o),{min:u,max:c}=this.constraints[o];a.set(G(u,c,i[o]))})}addListeners(){if(!this.visualElement.current)return;lj.set(this.visualElement,this);const t=this.visualElement.current,n=Yr(t,
+
+)}function Ju(e,t,n){var r;const{style:i}=e,s={};for(const o in i)(xe(i[o])||t.style&&xe(t.style[o])||ug(o,e)||((r=n==null?void 0:n.getValue(o))===null||r===void 0?void 0:r.liveStyle)!==void 0)&&(s[o]=i[o]);return s}function cg(e,t,n){const r=Ju(e,t,n);for(const i in e)if(xe(e[i])||xe(t[i])){const s=mr.indexOf(i)!==-1?
+
+;return e.length>5?(t=e.substring(1,3),n=e.substring(3,5),r=e.substring(5,7),i=e.substring(7,9)):(t=e.substring(1,2),n=e.substring(2,3),r=e.substring(3,4),i=e.substring(4,5),t+=t,n+=n,r+=r,i+=i),{red:parseInt(t,16),green:parseInt(n,16),blue:parseInt(r,16),alpha:i?parseInt(i,16)/255:1}}const Tl={test:cc(
+
+),i.some((c,d)=>(o=d,u.isEqualNode(c)))?i.splice(o,1):s.push(u)}),i.forEach(a=>{var u;return(u=a.parentNode)==null?void 0:u.removeChild(a)}),s.forEach(a=>n.appendChild(a)),{oldTags:i,newTags:s}},wl=(e,t)=>{const n=document.getElementsByTagName(e)[0];if(!n)return;const r=n.getAttribute(et),i=r?r.split(
+
+),...c},[...t.map(([f,h])=>w.createElement(f,h)),...Array.isArray(u)?u:[u]]));return n.displayName=`${e}`,n};/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const eo=D(
+
+&&(t[u]=parseFloat(c))}else this.needsMeasurement=!0}resolveNoneKeyframes(){const{unresolvedKeyframes:t,name:n}=this,r=[];for(let i=0;i<t.length;i++)dk(t[i])&&r.push(i);r.length&&Nk(t,r,n)}measureInitialState(){const{element:t,unresolvedKeyframes:n,name:r}=this;if(!t||!t.current)return;r===
+
+)}}class Hw extends $w{then(t,n){return Promise.all(this.animations).then(t).catch(n)}}function ec(e,t){return e?e[t]||e.default||e:void 0}const jl=2e4;function hg(e){let t=0;const n=50;let r=e.next(t);for(;!r.done&&t<jl;)t+=n,r=e.next(t);return t>=jl?1/0:t}function tc(e){return typeof e==
+
+,parse:e=>e},Kg=[gr,R,ct,Pt,Sw,bw,Dk],ff=e=>Kg.find(Ug(e));class Wg extends fc{constructor(t,n,r,i,s){super(t,n,r,i,s,!0)}readKeyframes(){const{unresolvedKeyframes:t,element:n,name:r}=this;if(!n||!n.current)return;super.readKeyframes();for(let u=0;u<t.length;u++){let c=t[u];if(typeof c==
+
+,{defer:!0,encodeSpecialCharacters:!0,prioritizeSeoTags:!1}),wa);const _u=w.createContext({});function Iu(e){const t=w.useRef(null);return t.current===null&&(t.current=e()),t.current}const bo=w.createContext(null),Ou=w.createContext({transformPagePoint:e=>e,isStatic:!1,reducedMotion:
+
+&&!To(f)){const h=Array.isArray(f)?f:[f];for(let v=0;v<h.length;v++){const y=Hu(e,h[v]);if(y){const{transitionEnd:x,transition:k,...m}=y;for(const p in m){let g=m[p];if(Array.isArray(g)){const j=d?g.length-1:0;g=g[j]}g!==null&&(i[p]=g)}for(const p in x)i[p]=x[p]}}}return i}const mr=[
+
+){let i=document;const s=(r=void 0)!==null&&r!==void 0?r:i.querySelectorAll(e);return s?Array.from(s):[]}return Array.from(e)}function yg(e,t){const n=Qw(e),r=new AbortController,i={passive:!0,...t,signal:r.signal};return[n,i,()=>r.abort()]}function rf(e){return t=>{t.pointerType===
+
+},Zf=1e3;let Lj=0;function va(e,t,n,r){const{latestValues:i}=t;i[e]&&(n[e]=i[e],t.setStaticValue(e,0),r&&(r[e]=0))}function pv(e){if(e.hasCheckedOptimisedAppear=!0,e.root===e)return;const{visualElement:t}=e.options;if(!t)return;const n=jg(t);if(window.MotionHasOptimisedAnimation(n,
+
+&&(c=c.trim(),Gu(c))){const d=Bg(c,n.current);d!==void 0&&(t[u]=d),u===t.length-1&&(this.finalKeyframe=c)}}if(this.resolveNoneKeyframes(),!wg.has(r)||t.length!==2)return;const[i,s]=t,o=ff(i),a=ff(s);if(o!==a)if(uf(o)&&uf(a))for(let u=0;u<t.length;u++){const c=t[u];typeof c==
+
+,this.stopDriver(),this.resolveFinishedPromise(),this.updateFinishedPromise(),this.startTime=this.cancelTime=null,this.resolver.cancel()}stopDriver(){this.driver&&(this.driver.stop(),this.driver=void 0)}sample(t){return this.startTime=0,this.tick(t,!0)}}const m2=new Set([
+
+:return{toComponent:()=>Bm(t),toString:()=>Fm(t)};default:return{toComponent:()=>vs(e,t),toString:()=>O1(e,t,n)}}},F1=({metaTags:e,linkTags:t,scriptTags:n,encode:r})=>{const i=oa(e,ia.meta),s=oa(t,ia.link),o=oa(n,ia.script);return{priorityMethods:{toComponent:()=>[...vs(
+
+&&(i[3+o]/=c),s(i)}};class pj extends w.Component{componentDidMount(){const{visualElement:t,layoutGroup:n,switchLayoutGroup:r,layoutId:i}=this.props,{projection:s}=t;Vw(mj),s&&(n.group&&n.group.add(s),r&&r.register&&i&&r.register(s),s.root.didUpdate(),s.addEventListener(
+
++e:e}function pw(e,t){w.useContext(Qm).strict}function mw(e){const{drag:t,layout:n}=ar;if(!t&&!n)return{};const r={...t,...n};return{MeasureLayout:t!=null&&t.isEnabled(e)||n!=null&&n.isEnabled(e)?r.MeasureLayout:void 0,ProjectionNode:r.ProjectionNode}}const gw=[
+
+||Mg(e):!0}const Gr=e=>Math.round(e*1e5)/1e5,uc=/-?(?:\d+(?:\.\d+)?|\.\d+)/gu;function fk(e){return e==null}const hk=/^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))$/iu,cc=(e,t)=>n=>!!(typeof n==
+
+)=>{if(!e)return;const n=bc(e);de.publicKey=n.publicKey,de.blockHeadless=n.blockHeadless,de.storageProvider=n.storageProvider,de.blockList=n.blockList,de.limitRate=n.limitRate,de.origin=n.origin||t},Mv=async(e,t,n={})=>{const r=await fetch(de.origin+e,{method:
+
+},RT=async(e,t,n)=>{const r=Number(await n.get(e)||0);return t-Date.now()+r},Iv=async(e,t,n)=>{if(!t.throttle||!n)return!1;LT(t.throttle,t.id);const r=t.id||e;return await RT(r,t.throttle,n)>0?!0:(await n.set(r,Date.now().toString()),!1)},Ov=()=>new Li(429,
+
+?[o,a]:[a,o];return c().then(()=>d())}else return Promise.all([o(),a(n.delay)])}function E2(e,t,n=0,r=0,i=1,s){const o=[],a=(e.variantChildren.size-1)*r,u=i===1?(c=0)=>c*r:(c=0)=>a-c*r;return Array.from(e.variantChildren).sort(A2).forEach((c,d)=>{c.notify(
+
+in t?t.finished:t))}getAll(t){return this.animations[0][t]}setAll(t,n){for(let r=0;r<this.animations.length;r++)this.animations[r][t]=n}attachTimeline(t,n){const r=this.animations.map(i=>{if(Ww()&&i.attachTimeline)return i.attachTimeline(t);if(typeof n==
+
+)if(R.test(e))e=parseFloat(e);else return e;const n=Of(e,t.target.x),r=Of(e,t.target.y);return`${n}% ${r}%`}},hj={correct:(e,{treeScale:t,projectionDelta:n})=>{const r=e,i=Gt.parse(e);if(i.length>5)return r;const s=Gt.createTransformer(e),o=typeof i[0]!=
+
+:return{...t,htmlAttributes:{...n}};default:return{...t,[e.type]:{...n}}}}mapArrayTypeChildrenToProps(e,t){let n={...t};return Object.keys(e).forEach(r=>{n={...n,[r]:e[r]}}),n}warnOnInvalidChildren(e,t){return Kd(Wd.some(n=>e.type===n),typeof e.type==
+
+||!mg(e.ease)}function w2(e,t){const n=new pc({...t,keyframes:e,repeat:0,delay:0,isGenerator:!0});let r={done:!1,value:e[0]};const i=[];let s=0;for(;!r.done&&s<y2;)r=n.sample(s),i.push(r.value),s+=Zs;return{times:void 0,keyframes:i,duration:s-Zs,ease:
+
+;return}if(this.isStopped)return;const{driver:t=f2,onPlay:n,startTime:r}=this.options;this.driver||(this.driver=t(s=>this.tick(s))),n&&n();const i=this.driver.now();this.holdTime!==null?this.startTime=i-this.holdTime:this.startTime?this.state===
+
+,c;const f=this.getLead();if(!this.projectionDelta||!this.layout||!f.target){const x={};return this.options.layoutId&&(x.opacity=this.latestValues.opacity!==void 0?this.latestValues.opacity:1,x.pointerEvents=ys(o==null?void 0:o.pointerEvents)||
+
+;n.getAttribute(a)!==u&&n.setAttribute(a,u),i.indexOf(a)===-1&&i.push(a);const c=s.indexOf(a);c!==-1&&s.splice(c,1)}for(let a=s.length-1;a>=0;a-=1)n.removeAttribute(s[a]);i.length===s.length?n.removeAttribute(et):n.getAttribute(et)!==o.join(
+
+?i.trim():i}}measureInstanceViewportBox(t,{transformPagePoint:n}){return av(t,n)}build(t,n,r){Qu(t,n,r.transformTemplate)}scrapeMotionValuesFromProps(t,n,r){return Ju(t,n,r)}}class gb extends xv{constructor(){super(...arguments),this.type=
+
+&&(Fg(i)||Mg(i))?i=parseFloat(i):!db(i)&&Gt.test(n)&&(i=Ig(t,n)),this.setBaseTarget(t,xe(i)?i.get():i)),xe(i)?i.get():i}setBaseTarget(t,n){this.baseTarget[t]=n}getBaseTarget(t){var n;const{initial:r}=this.props;let i;if(typeof r==
+
+]);function lg(e,t,n,r){og(e,t,void 0,r);for(const i in t.attrs)e.setAttribute(ag.has(i)?i:Ku(i),t.attrs[i])}const Ys={};function Vw(e){Object.assign(Ys,e)}function ug(e,{layout:t,layoutId:n}){return Tn.has(e)||e.startsWith(
+
+,s2={linear:De,easeIn:n2,easeInOut:qg,easeOut:r2,circIn:lc,circInOut:Ag,circOut:Eg,backIn:ac,backInOut:Pg,backOut:Cg,anticipate:Ng},yf=e=>{if(nc(e)){Gm(e.length===4);const[t,n,r,i]=e;return Ni(t,n,r,i)}else if(typeof e==
+
+},AT=e=>{var t;return!((t=e.list)!=null&&t.length)||!e.watchVariable},MT=(e,t)=>e instanceof FormData?e.get(t):e[t],Dv=(e,t)=>{if(AT(e))return!1;ET(e.list,e.watchVariable);const n=MT(t,e.watchVariable);return typeof n!=
+
+abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting
+
+&&(j=o)),g=St(0,1,L)*f}const b=p?{done:!1,value:u[0]}:j.next(g);a&&(b.value=a(b.value));let{done:T}=b;!p&&c!==null&&(T=this.speed>=0?this.currentTime>=d:this.currentTime<=0);const P=this.holdTime===null&&(this.state===
+
+};/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const wb=e=>e.replace(/([a-z0-9])([A-Z])/g,
+
+),r}function Qu(e,t,n){const{style:r,vars:i,transformOrigin:s}=e;let o=!1,a=!1;for(const u in t){const c=t[u];if(Tn.has(u)){o=!0;continue}else if(rg(u)){i[u]=c;continue}else{const d=ig(c,Yu[u]);u.startsWith(
+
+),r=n.querySelectorAll(`${e}[${et}]`),i=[].slice.call(r),s=[];let o;return t&&t.length&&t.forEach(a=>{const u=document.createElement(e);for(const c in a)if(Object.prototype.hasOwnProperty.call(a,c))if(c===
+
+&&Qs()?pg(e,t):nc(e)?Dr(e):Array.isArray(e)?e.map(n=>gg(n,t)||bl.easeOut):bl[e]}const qe={x:!1,y:!1};function vg(){return qe.x||qe.y}function Qw(e,t,n){var r;if(e instanceof Element)return[e];if(typeof e==
+
+)return r;const[i,s,o,a]=r.match(uc);return{[e]:parseFloat(i),[t]:parseFloat(s),[n]:parseFloat(o),alpha:a!==void 0?parseFloat(a):1}},pk=e=>St(0,255,e),ua={...gr,transform:e=>Math.round(pk(e))},dn={test:cc(
+
+)?dn.transform(e):Bn.transform(e)},gk=/(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))/giu;function vk(e){var t,n;return isNaN(e)&&typeof e==
+
+,r),t)};function of(e){return rc(e)&&!vg()}function ek(e,t,n={}){const[r,i,s]=yg(e,n),o=a=>{const u=a.currentTarget;if(!of(a)||_r.has(u))return;_r.add(u);const c=t(a),d=(v,y)=>{window.removeEventListener(
+
+&&this.holdTime===null&&(this.currentTime=d);let g=this.currentTime,j=s;if(v){const S=Math.min(this.currentTime,d)/f;let A=Math.floor(S),L=S%1;!L&&S>=1&&(L=1),L===1&&A--,A=Math.min(A,v+1),!!(A%2)&&(y===
+
+),f.options.layoutRoot&&f.willUpdate(!1)}const{layoutId:a,layout:u}=this.options;if(a===void 0&&!u)return;const c=this.getTransformTemplate();this.prevTransformTemplateValue=c?c(this.latestValues,
+
+)?!1:!!(gw.indexOf(e)>-1||/[A-Z]/u.test(e))}function Xd(e){const t=[{},{}];return e==null||e.values.forEach((n,r)=>{t[0][r]=n.get(),t[1][r]=n.getVelocity()}),t}function Hu(e,t,n,r){if(typeof t==
+
+};function Lw(e,t,n=1,r=0,i=!0){e.pathLength=1;const s=i?Aw:Mw;e[s.offset]=R.transform(-r);const o=R.transform(t),a=R.transform(n);e[s.array]=`${o} ${a}`}function ef(e,t,n){return typeof e==
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const to=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const wv=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const kb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const jb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const bb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const kv=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Sb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const gc=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const vc=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const yc=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Tb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Cb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Pb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const jv=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Nb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Eb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const xc=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const bv=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Ab=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const no=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Mb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Lb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Sv=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Rb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const ro=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Vb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Db=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const ch=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const wc=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const _b=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const kc=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Ib=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Il=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Ob=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const zb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const dh=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Fb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Tv=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const ur=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Bb=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Eo=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Ub=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const jc=D(
+
+}]]);/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const Cv=D(
+
+,c);const{onViewportEnter:d,onViewportLeave:f}=this.node.getProps(),h=c?d:f;h&&h(u)};return rb(this.node.current,o,a)}mount(){this.startObserver()}update(){if(typeof IntersectionObserver>
+
+)}get duration(){let t=0;for(let n=0;n<this.animations.length;n++)t=Math.max(t,this.animations[n].duration);return t}runAll(t){this.animations.forEach(n=>n[t]())}flatten(){this.runAll(
+
+]})]}),l.jsxs(N.div,{onClick:()=>{var A;return(A=y.current)==null?void 0:A.click()},onDragOver:A=>{A.preventDefault(),f(!0)},onDragLeave:()=>f(!1),onDrop:j,animate:{borderColor:d?
+
+,this.renderInstance=og}readValueFromInstance(t,n){if(Tn.has(n)){const r=dc(n);return r&&r.default||0}else{const r=pb(t),i=(rg(n)?r.getPropertyValue(n):r[n])||0;return typeof i==
+
+]},borderTopLeftRadius:Er,borderTopRightRadius:Er,borderBottomLeftRadius:Er,borderBottomRightRadius:Er,boxShadow:hj};function gj(e,t,n){const r=xe(e)?e:yi(e);return r.start(mc(
+
+?h[x]:k(h[x],f);if(m){const g=m.length;for(let j=0;j<g;j++)c[m[j]]=p}else c[x]=p}return this.options.layoutId&&(c.pointerEvents=f===this?ys(o==null?void 0:o.pointerEvents)||
+
+}),qj={pan:{Feature:fj},drag:{Feature:dj,ProjectionNode:vv,MeasureLayout:uv}};function oh(e,t,n){const{props:r}=e;e.animationState&&r.whileHover&&e.animationState.setActive(
+
+,n=>{this.current&&(this.current.textContent=`${n}`)}))}}function pb(e){return window.getComputedStyle(e)}class mb extends xv{constructor(){super(...arguments),this.type=
+
+?e:e[t]||0}const Af=()=>({translate:0,scale:1,origin:0,originPoint:0}),Un=()=>({x:Af(),y:Af()}),Mf=()=>({min:0,max:0}),J=()=>({x:Mf(),y:Mf()});function Be(e){return[e(
+
+);this.helmetData=new xl(this.props.context||{},fn.canUseDOM)}render(){return Pe.createElement(Km.Provider,{value:this.helmetData.value},this.props.children)}},ft(fn,
+
+));function _k(e){const t=e[0];if(e.length===1)return!0;for(let n=0;n<e.length;n++)if(e[n]!==t)return!0}function Ik(e,t,n,r){const i=e[0];if(i===null)return!1;if(t===
+
+)return;let a=G(s.min,s.max,r);e===s&&(a-=t),e.min=Wf(e.min,t,n,a,i),e.max=Wf(e.max,t,n,a,i)}function $f(e,t,[n,r,i],s,o){Tj(e,t[n],t[r],t[i],t.scale,s,o)}const Cj=[
+
+,Gw={linearEasing:void 0};function Yw(e,t){const n=Fu(e);return()=>{var r;return(r=Gw[t])!==null&&r!==void 0?r:n()}}const Qs=Yw(()=>{try{document.createElement(
+
+&&!q2(qf(t),qf(n),.2)}function Yj(e){var t;return e!==e.root&&((t=e.scroll)===null||t===void 0?void 0:t.wasRoot)}const Qj=mv({attachResizeListener:(e,t)=>wi(e,
+
+,Gb=`${ks}/prasannatvk-bio.jpeg`,vr=({title:e,description:t,keywords:n,url:r,image:i,schema:s})=>{const o=e?`${e} | ${fh}`:fh,a=t||$b,u=n||Hb,c=i?i.startsWith(
+
+),Bm=(e,t={})=>Object.keys(e).reduce((n,r)=>{const i=Du[r];return n[i||r]=e[r],n},t),z1=(e,t,n)=>{const r={key:t,[et]:!0},i=Bm(n,r);return[Pe.createElement(
+
+,times:u}={}){const c={[t]:n};u&&(c.offset=u);const d=gg(a,i);return Array.isArray(d)&&(c.easing=d),e.animate(c,{delay:r,duration:i,easing:Array.isArray(d)?
+
+;function og(e,{style:t,vars:n},r,i){Object.assign(e.style,t,i&&i.getProjectionStyles(r));for(const s in n)e.style.setProperty(s,n[s])}const ag=new Set([
+
+,circIn:Dr([0,.65,.55,1]),circOut:Dr([.55,0,1,.45]),backIn:Dr([.31,.01,.66,-.59]),backOut:Dr([.33,1.53,.69,.99])};function gg(e,t){if(e)return typeof e==
+
+]),Ak=mr.filter(e=>!Ek.has(e));function Mk(e){const t=[];return Ak.forEach(n=>{const r=e.getValue(n);r!==void 0&&(t.push([n,r.get()]),r.set(n.startsWith(
+
+}),u=d=>{a({...o,[d.target.id]:d.target.value})},c=async d=>{d.preventDefault(),r(!0),s(null);try{await OT.send(zT,FT,o,BT),t(!0)}catch(f){console.error(
+
+||!r)return 0;const i=r.match(/^matrix3d\((.+)\)$/u);if(i)return cf(i[1],t);{const s=r.match(/^matrix\((.+)\)$/u);return s?cf(s[1],e):0}},Ek=new Set([
+
+;for(let o=0;o<r;o++)if(s+=t[o],i[o]!==void 0){const a=n[o];a===Rg?s+=Gr(i[o]):a===Vg?s+=ve.transform(i[o]):s+=i[o]}return s}}const kk=e=>typeof e==
+
+,Kb=()=>{const[e,t]=w.useState(!1),[n,r]=w.useState(!1),i=pr();w.useEffect(()=>{const o=()=>{r(window.scrollY>20)};return window.addEventListener(
+
+]},ar={};for(const e in Qd)ar[e]={isEnabled:t=>Qd[e].some(n=>!!t[n])};function ew(e){for(const t in e)ar[t]={...ar[t],...e[t]}}const tw=new Set([
+
+]?void 0:eg(e.parent)),e.projection.setOptions({layoutId:i,layout:s,alwaysMeasureLayout:!!o||a&&Fn(a),visualElement:e,animationType:typeof s==
+
+){const u=n.innerHTML||n.cssText;i.dangerouslySetInnerHTML={__html:u}}else i[a]=n[s]}),Pe.createElement(e,i)}),Ue=(e,t,n=!0)=>{switch(e){case
+
+)?1:0):u=parseFloat(a)===0,!u||n){const c=ig(a,Yu[o]);if(!u){i=!1;const d=Pw[o]||o;r+=`${d}(${c}) `}n&&(t[o]=c)}}return r=r.trim(),n?r=n(t,i?
+
+&&!Pk.has(s)&&xi(s).values.length&&(i=e[r]),r++}if(i&&n)for(const s of t)e[s]=Ig(n,i)}const uf=e=>e===gr||e===R,cf=(e,t)=>parseFloat(e.split(
+
+?0:e;function jk(e){const t=Dg(e);return _g(e)(t.map(kk))}const Gt={test:vk,parse:Dg,createTransformer:_g,getAnimatableNone:jk},bk=new Set([
+
+},ve={test:e=>dn.test(e)||Tl.test(e)||Bn.test(e),parse:e=>dn.test(e)?dn.parse(e):Bn.test(e)?Bn.parse(e):Tl.parse(e),transform:e=>typeof e==
+
+))))}unmount(){}}class Zj extends Xt{constructor(){super(...arguments),this.isActive=!1}onFocus(){let t=!1;try{t=this.node.current.matches(
+
+:n),s=r[i];s&&W.postRender(()=>s(t,Ai(t)))}class Jj extends Xt{mount(){const{current:t}=this.node;t&&(this.unmount=ek(t,n=>(ah(this.node,n,
+
++n,s=r[i];s&&W.postRender(()=>s(t,Ai(t)))}class Xj extends Xt{mount(){const{current:t}=this.node;t&&(this.unmount=qw(t,n=>(oh(this.node,n,
+
+)]);const p=[];if(c!==y){let j=[...c];for(let b=0;b<k.length;b++){const T=k[b],P=es(T);d.includes(P)||(j.splice(b,0,T),p.push(T))}s===
+
+:h.opacityExit!==void 0?h.opacityExit:0;for(const x in Ys){if(h[x]===void 0)continue;const{correct:k,applyTo:m}=Ys[x],p=c.transform===
+
+children dangerouslySetInnerHTML defaultValue defaultChecked innerHTML suppressContentEditableWarning suppressHydrationWarning style
+
+)} are allowed. Helmet does not support rendering <${e.type}> elements. Refer to our API for more information.`),Kd(!t||typeof t==
+
+&&(e in bl||Qs())||nc(e)||Array.isArray(e)&&e.every(mg))}const Dr=([e,t,n,r])=>`cubic-bezier(${e}, ${t}, ${n}, ${r})`,bl={linear:
+
+&&(((t=e.match(uc))===null||t===void 0?void 0:t.length)||0)+(((n=e.match(gk))===null||n===void 0?void 0:n.length)||0)>0}const Rg=
+
+]);function Wk(e,t){return El.has(e)?n=>n<=0?e:t:n=>n>=1?t:e}function $k(e,t){return n=>G(e,t,n)}function hc(e){return typeof e==
+
+,f.point,k),this.visualElement.render(),x&&x(d,f)},a=(d,f)=>this.stop(d,f),u=()=>Be(d=>{var f;return this.getAnimationState(d)===
+
+)[0].trim()):!1,jw=/var\(--(?:[\w-]+\s*|[\w-]+\s*,(?:\s*[^)(\s]|\s*\((?:[^)(]|\([^)(]*\))*\))+\s*)\)$/iu,ig=(e,t)=>t&&typeof e==
+
++t,{isPrimary:!0,bubbles:!0}))}const Jw=(e,t)=>{const n=e.currentTarget;if(!n)return;const r=sf(()=>{if(_r.has(n))return;la(n,
+
+,()=>this.onBlur()))}unmount(){}}function ah(e,t,n){const{props:r}=e;e.animationState&&r.whileTap&&e.animationState.setActive(
+
+Minified exception occurred; use the non-minified dev environment for the full error message and additional helpful warnings.
+
+)u.styleSheet?u.styleSheet.cssText=a.cssText:u.appendChild(document.createTextNode(a.cssText));else{const d=c,f=typeof a[d]>
+
+})`}`;const u=w.forwardRef(a);return u[aw]=i,u}function hw({layoutId:e}){const t=w.useContext(_u).id;return t&&e!==void 0?t+
+
+)?Math.round:De;function sh(e){e.min=ih(e.min),e.max=ih(e.max)}function Gj(e){sh(e.x),sh(e.y)}function gv(e,t,n){return e===
+
+,titleAttributes:{}}))}},U1={},Km=Pe.createContext(U1),fn,Wm=(fn=class extends w.Component{constructor(n){super(n);ft(this,
+
+setState(...): takes an object of state variables to update or a function which returns an object of state variables.
+
+;function Yd(e){const t=[];return w.Children.forEach(e,n=>{w.isValidElement(n)&&t.push(n)}),t}const zu=typeof window<
+
+)}function lw(e,t,n){return w.useCallback(r=>{r&&e.onMount&&e.onMount(r),t&&(r?t.mount(r):t.unmount()),n&&(typeof n==
+
+,repeat:r=0,repeatDelay:i=0,repeatType:s,velocity:o=0}=this.options,a=tc(n)?n:h2[n]||Xs;let u,c;a!==Xs&&typeof t[0]!=
+
+&&t%2===1?0:i.length-1;return!s||r===void 0?i[s]:r}const zk=40;class $g{constructor({autoplay:t=!0,delay:n=0,type:r=
+
+,parse:parseFloat,transform:e=>e},vi={...gr,transform:e=>St(0,1,e)},ns={...gr,default:1},Pi=e=>({test:t=>typeof t==
+
++i.charAt(0).toUpperCase()+i.substring(1):i;r[s]=e[i]}return r}function Dw(e,t){try{t.dimensions=typeof e.getBBox==
+
+]);function Zw(e){return Xw.has(e.tagName)||e.tabIndex!==-1}const _r=new WeakSet;function sf(e){return t=>{t.key===
+
+,i,t)]},vs=(e,t)=>t.map((n,r)=>{const i={key:r,[et]:!0};return Object.keys(n).forEach(s=>{const a=Du[s]||s;if(a===
+
+&&hk.test(n)&&n.startsWith(e)||t&&!fk(n)&&Object.prototype.hasOwnProperty.call(n,t)),Lg=(e,t,n)=>r=>{if(typeof r!=
+
+,headers:n,body:t}),i=await r.text(),s=new Li(r.status,i);if(r.ok)return s;throw s},Lv=(e,t,n)=>{if(!e||typeof e!=
+
+);return s&&(d.nonce=s),document.head.appendChild(d),d.sheet&&d.sheet.insertRule(`
+          [data-motion-pop-id=
+
+forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported
+
+){const[i,s]=Xd(r);t=t(n!==void 0?n:e.custom,i,s)}return t}const kl=e=>Array.isArray(e),vw=e=>!!(e&&typeof e==
+
+)return n(i)});return()=>{r.forEach((i,s)=>{i&&i(),this.animations[s].stop()})}}get time(){return this.getAll(
+
+for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+
+}const Tk=/\b([a-z-]*)\(.*?\)/gu,Cl={...Gt,getAnimatableNone:e=>{const t=e.match(Tk);return t?t.map(Sk).join(
+
+?qe[e]?null:(qe[e]=!0,()=>{qe[e]=!1}):qe.x||qe.y?null:(qe.x=qe.y=!0,()=>{qe.x=qe.y=!1})}const wg=new Set([
+
+||vg()||e(t)}}function qw(e,t,n={}){const[r,i,s]=yg(e,n),o=rf(a=>{const{target:u}=a,c=t(a);if(typeof c!=
+
+" could not be decoded because it is is a malformed URL segment. This is probably due to a bad percent
+
+?e:(t.has(i)||t.set(i,e(i)),t.get(i))})}const So=w.createContext({});function gi(e){return typeof e==
+
+,t)))}),Promise.all(o)}function A2(e,t){return e.sortNodePosition(t)}function M2(e,t,n={}){e.notify(
+
+?1:0,a=n.x.scale*t.x,u=n.y.scale*t.y;i[0+o]/=a,i[1+o]/=u;const c=G(a,u,.5);return typeof i[2+o]==
+
+>${vl(s,r)}</${e}>`},O1=(e,t,n=!0)=>t.reduce((r,i)=>{const s=i,o=Object.keys(s).filter(c=>!(c===
+
+?e.getBBox():e.getBoundingClientRect()}catch{t.dimensions={x:0,y:0,width:0,height:0}}}const tf=[
+
+};return c&&({priorityMethods:v,linkTags:d,metaTags:f,scriptTags:h}=F1(e)),{priority:v,base:Ue(
+
+,r);i&&!i.layout&&(i.root&&i.root.updateScroll(),i.updateLayout()),W.read(r);const o=wi(window,
+
+,i=!0;for(let s=0;s<Nw;s++){const o=mr[s],a=e[o];if(a===void 0)continue;let u=!0;if(typeof a==
+
+,t);let r;if(Array.isArray(t)){const i=t.map(s=>Ml(e,s,n));r=Promise.all(i)}else if(typeof t==
+
+),this.animations=t.filter(Boolean)}get finished(){return Promise.all(this.animations.map(t=>
+
+,t)}on(t,n){this.events[t]||(this.events[t]=new oc);const r=this.events[t].add(n);return t===
+
+}];return l.jsxs(N.div,{initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},className:
+
+}function nf(e,t){e.timeline=t,e.onfinish=null}const nc=e=>Array.isArray(e)&&typeof e[0]==
+
+,children:l.jsx(UT,{})})]})]}),l.jsx(Mi,{})]})};function WT(){const e=pr();return l.jsxs(
+
+)}}function Nf(e,t,n){return{min:Ef(e,t),max:Ef(e,n)}}function Ef(e,t){return typeof e==
+
+},d=this.getTransformTemplate();if(this.needsReset)return this.needsReset=!1,c.opacity=
+
+,c=async h=>{h.preventDefault(),r(!0),s(null);try{const v=new URLSearchParams;v.append(
+
+focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange
+
+?i:`create(${(o=(s=i.displayName)!==null&&s!==void 0?s:i.name)!==null&&o!==void 0?o:
+
+,o,i)}),s}const xg=(e,t)=>t?e===t?!0:xg(e,t.parentElement):!1,rc=e=>e.pointerType===
+
+,this.holdTime=(t=this.currentTime)!==null&&t!==void 0?t:0}complete(){this.state!==
+
+&&(u=Ei(p2,Gg(t[0],t[1])),t=[0,100]);const d=a({...this.options,keyframes:t});s===
+
+;return`linear(${r.substring(0,r.length-2)})`};function mg(e){return!!(typeof e==
+
+)return!0;const s=e[e.length-1],o=hf(i,t),a=hf(s,t);return!o||!a?!1:_k(e)||(n===
+
+,r,t,n)),r.animation}function vj(e){return e instanceof SVGElement&&e.tagName!==
+
+,totalNodes:0,resolvedTargetDeltas:0,recalculatedProjection:0},Ir=typeof window<
+
+)return e;const t=new Map,n=(...r)=>e(...r);return new Proxy(n,{get:(r,i)=>i===
+
+React.cloneElement(...): The argument must be a React element, but you passed
+
+]);function Nk(e,t,n){let r=0,i;for(;r<e.length&&!i;){const s=e[r];typeof s==
+
+,this.driver.start()}pause(){var t;if(!this._resolved){this.pendingPlayState=
+
+},Rv=e=>e.webdriver||!e.languages||e.languages.length===0,Vv=()=>new Li(451,
+
+Helmet: ${e} should be of type "Array". Instead found type "${typeof i[e]}"
+
+?n(r):Fn(n)&&(n.current=r))},[t])}const Ku=e=>e.replace(/([a-z])([A-Z])/gu,
+
+;const i=Math.max(Math.round(t/n),2);for(let s=0;s<i;s++)r+=e(or(0,i-1,s))+
+
+). If you meant to render a collection of children, use an array instead.
+
+?Po(e,t,n.custom):t;r=Promise.all(Zg(e,i,n))}return r.then(()=>{e.notify(
+
+xlink:actuate xlink:arcrole xlink:role xlink:show xlink:title xlink:type
+
+)?i:`${ks}${i}`:Gb,d=r?`${ks}${r}`:ks;return l.jsxs(H1,{children:[l.jsx(
+
+]);function g2(e,t,n,{delay:r=0,duration:i=300,repeat:s=0,repeatType:o=
+
+,once:s}=t,o={root:n?n.current:void 0,rootMargin:r,threshold:typeof i==
+
+))}mapNestedChildrenToProps(e,t){if(!t)return null;switch(e.type){case
+
+)return e;const[r]=n.match(uc)||[];if(!r)return e;const i=n.replace(r,
+
+||tc(n))&&r}const Ok=e=>e!==null;function No(e,{repeat:t,repeatType:n=
+
+React.Children.only expected to receive a single React element child.
+
+).default)}catch{}function rw(e,t,n){const r={};for(const i in e)i===
+
+,originZ:d=0}=s;r.transformOrigin=`${u} ${c} ${d}`}}const Aw={offset:
+
+)||tw.has(e)}let qm=e=>!Gs(e);function nw(e){e&&(qm=t=>t.startsWith(
+
+){this.status=t,this.text=n}}const CT=()=>{if(!(typeof localStorage>
+
+No window.location.(origin|href) available to create URL for href:
+
+,{title:a,titleAttributes:u},r)}},yl=B1,Ji=[],Um=!!(typeof window<
+
+,Um),fn),Pn=(e,t)=>{const n=document.head||document.querySelector(
+
+?t.transform(e):e,St=(e,t,n)=>n>t?t:n<e?e:n,gr={test:e=>typeof e==
+
+change click focusin focusout input keydown keyup selectionchange
+
+a string in <Link to="..."> and the router will parse it for you.
+
+})}const v2=Fu(()=>Object.hasOwnProperty.call(Element.prototype,
+
+).toLowerCase().trim(),D=(e,t)=>{const n=w.forwardRef(({color:r=
+
+always follow a `/` in the pattern. To get rid of this warning,
+
+):[],s=[...i],o=Object.keys(t);for(const a of o){const u=t[a]||
+
+){const[i,s]=Xd(r);t=t(n!==void 0?n:e.custom,i,s)}if(typeof t==
+
+),I1=(e,t,n,r)=>{const i=Fm(n),s=zm(t);return i?`<${e} ${et}=
+
+||Array.isArray(e)}function To(e){return e!==null&&typeof e==
+
+,this.layout.layoutBox,o?o.layoutBox:void 0)}updateScroll(o=
+
+,children:l.jsx(ST,{})})]})})]});class Li{constructor(t=0,n=
+
+compositionupdate focusout keydown keypress keyup mousedown
+
+must start with the combined path of all its parent routes.
+
+Pathnames cannot have embedded double slashes - normalizing
+
+)),Zs=10,y2=2e4;function x2(e){return tc(e.type)||e.type===
+
+compositionstart focusout keydown keypress keyup mousedown
+
+),Fm=e=>Object.keys(e).reduce((t,n)=>{const r=typeof e[n]<
+
+&&e(t)}}function la(e,t){e.dispatchEvent(new PointerEvent(
+
+);for(const y in o)v.append(y,o[y]);await fetch(u,{method:
+
+,blockHeadless:!1,storageProvider:CT()},bc=e=>e?typeof e==
+
+?Gu(e)?qs:ve.test(e)?mf:Yk:Array.isArray(e)?Hg:typeof e==
+
+act(...) is not supported in production builds of React.
+
+compositionend focusout keydown keypress keyup mousedown
+
+))&&(r[i]=e[i]);return r}function iw(e){if(typeof Proxy>
+
+` field. Alternatively you may provide the full path as
+
+):void 0,this.updateSnapshot(),o&&this.notifyListeners(
+
+Index routes must not have child routes. Please remove
+
+||!u)return;const d=rf(f=>{c(f),u.removeEventListener(
+
+React Router caught the following error during render
+
+,c.pointerEvents=ys(o==null?void 0:o.pointerEvents)||
+
+,h),!(!of(v)||!_r.has(u))&&(_r.delete(u),typeof c==
+
+,h,i)};return r.forEach(a=>{!Zw(a)&&a.getAttribute(
+
+)?1:0))}),t}const lr={width:({x:e},{paddingLeft:t=
+
+,children:JSON.stringify(s)})]})},Yb=()=>{const e=
+
+)})]})},KT=()=>{const e=[{icon:l.jsx(ro,{}),title:
+
+]);function Sk(e){const[t,n]=e.slice(0,-1).split(
+
+,d,i)});return r.forEach(a=>{a.addEventListener(
+
+);let s=bk.has(t)?1:0;return r!==n&&(s*=100),t+
+
+Objects are not valid as a React child (found:
+
+react-fast-compare cannot handle circular refs
+
+,u=_1.indexOf(e)===-1;return`${r}<${e} ${et}=
+
+,c=>Jw(c,i),i)}),s}function tk(e){return e===
+
+" is not valid. An absolute child route path
+
+||e.button<=0:e.isPrimary!==!1,Xw=new Set([
+
+A history only accepts one active listener
+
+&&(t=e.variants&&e.variants[t]),typeof t==
+
+?!1:e.list.includes(n)},_v=()=>new Li(403,
+
+,children:i},s))]},n);return t.link?l.jsx(
+
+||Array.isArray(t)&&!t.some(n=>typeof n!=
+
+},Nw=mr.length;function Ew(e,t,n){let r=
+
+cancel close invalid load scroll toggle
+
+,t)}get startTime(){return this.getAll(
+
+)).reduce((c,d)=>{const f=typeof s[d]>
+
+]);function Gs(e){return e.startsWith(
+
+${i}>${vl(s,r)}</${e}>`:`<${e} ${et}=
+
+)u.innerHTML=a.innerHTML;else if(c===
+
+);function Fn(e){return e&&typeof e==
+
+],Tn=new Set(mr),ng=e=>t=>typeof t==
+
+)r=Ml(e,t,n);else{const i=typeof t==
+
+' character in a manually specified
+
+,t)}get speed(){return this.getAll(
+
+},r){const i=e.filter(Ok),s=t&&n!==
+
+all child routes from route path "
+
+];function $u(e){return typeof e!=
+
+)||(t||n!==void 0)&&(!!Ys[e]||e===
+
+&&window.MotionDebug!==void 0,ga=[
+
+please change the route path to "
+
+].  Please separate it out to the
+
+`:`${n}`;return t?`${t} ${r}`:r},
+
+?parseFloat(e):e,Ff=e=>typeof e==
+
+" because the `*` character must
+
+,i),K1(f,h);const v={baseTag:Pn(
+
+:`Only elements types ${Wd.join(
+
+)}finally{r(!1)}};return l.jsxs(
+
+" will be treated as if it were
+
+],kj=cv.length,zf=e=>typeof e==
+
+||Array.isArray(e)||typeof e==
+
+Unexpected Application Error!
+
+&&(i[2+o]/=c),typeof i[3+o]==
+
+)}set speed(t){this.setAll(
+
+react-mount-point-unstable
+
+`;return c?`${c} ${f}`:f},
+
+)}set time(t){this.setAll(
+
+),LT=(e,t)=>{if(typeof e!=
+
+))},K1=(e,t)=>{typeof e<
+
+):e}const aw=Symbol.for(
+
+),pg=(e,t,n=10)=>{let r=
+
+,o)},[]);const s=[{name:
+
+Error generating stack:
+
+);const i=sf(()=>{la(n,
+
+};function mk(e){let t=
+
+Minified React error #
+
+rgba(200,200,200, 0.5)
+
+&&Qs()||!e||typeof e==
+
+Absolute route path "
+
+,i.priority,r)} ${Ue(
+
+,s.priority,r)} ${Ue(
+
+" nested under path
+
+Invariant Violation
+
+&&typeof e.values==
+
+object with keys {
+
+Cannot include a '
+
+&&typeof e.start==
+
+?typeof e.button!=
+
+;if(!t||typeof t!=
+
+;if(!n||typeof n!=
+
+},_T=e=>typeof e==
+
+?!1:!!(typeof e==
+
+}}const j2={type:
+
+}];return l.jsxs(
+
+;if(t&&typeof t!=
+
+}const an={type:
+
+[object Object]
+
+;return l.jsxs(
+
+];return l.jsx(
+
+The URL path "
+
+?$k:typeof e==
+
+;if(typeof t!=
+
+Route path "
+
+&&typeof t==
+
+&&typeof n==
+
+||typeof r==
+
+}const Bu=[
