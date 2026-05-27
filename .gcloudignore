@@ -1,0 +1,8 @@
+# This file specifies which files are ignored during Google Cloud deployment/build steps.
+# To prevent empty build artifacts, we do NOT ignore the compiled dist/ output directory or src/.
+
+.git/
+node_modules/
+.DS_Store
+*.log
+coverage/
