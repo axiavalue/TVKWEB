@@ -1,4 +1,4 @@
-// Strict Type Definitions for Prasanna TVK portfolio application core functionality
+// Strict Type Definitions for S.M.P Suresh TVK portfolio application core functionality
 
 export interface TimelineEvent {
   id: string;
@@ -64,7 +64,7 @@ export interface ContactFormData {
   message: string;
 }
 
-export type PageRoute = '/' | '/biography' | '/services' | '/petition' | '/join-tvk' | '/contact';
+export type PageRoute = '/' | '/biography' | '/services' | '/petition' | '/contact';
 
 export interface NavItem {
   name: string;

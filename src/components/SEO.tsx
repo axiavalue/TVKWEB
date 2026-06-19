@@ -11,15 +11,15 @@ interface SEOProps {
 
 export const SEO: React.FC<SEOProps> = ({
   title,
-  description = "Official website of Prasanna TVK, politician, TVK member, and founder of Autobourn Cars.",
-  keywords = "Prasanna TVK, TVK, Thamizhaga Vettri Kazhagam, Autobourn, Autobourn Chennai, Velachery candidate, Chennai politician",
+  description = "Official website of S.M.P Suresh TVK, politician, TVK member, and founder of Autobourn Cars.",
+  keywords = "S.M.P Suresh TVK, TVK, Thamizhaga Vettri Kazhagam, Autobourn, Autobourn Chennai, Velachery candidate, Chennai politician",
   url = "https://www.prasannatvk.com",
   image = "https://www.prasannatvk.com/assets/prasannatvk-bio.jpeg",
   schema
 }) => {
   useEffect(() => {
     // 1. Update Title
-    const fullTitle = title ? `${title} | Prasanna TVK` : "Prasanna TVK | Politician & Entrepreneur";
+    const fullTitle = title ? `${title} | S.M.P Suresh TVK` : "S.M.P Suresh TVK | Politician & Entrepreneur";
     document.title = fullTitle;
 
     // 2. Update Meta Tags

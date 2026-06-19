@@ -75,12 +75,12 @@ export const Services: React.FC = () => {
     <>
       <SEO 
         title="Services & Initiatives" 
-        description="Explore the public welfare services, infrastructure campaigns, healthcare drives, and youth/women empowerment initiatives led by S. Prasanna in Chennai, Tamil Nadu."
+        description="Explore the public welfare services, infrastructure campaigns, healthcare drives, and youth/women empowerment initiatives led by S.M.P Suresh in Chennai, Tamil Nadu."
         url="/services"
       />
 
       {/* Services Header */}
-      <section className="pt-40 md:pt-48 pb-16 bg-gradient-to-t from-tvk-red/5 to-white text-center">
+      <section className="pt-28 md:pt-32 pb-16 bg-gradient-to-t from-tvk-red/5 to-white text-center">
         <div className="container mx-auto px-4 md:px-6 max-w-3xl space-y-4">
           <span className="px-3 py-1 bg-tvk-red/10 border border-tvk-red/20 rounded-full text-tvk-red text-sm font-bold uppercase tracking-wider font-mono inline-block">
             DAY-ONE ACTION
@@ -89,7 +89,7 @@ export const Services: React.FC = () => {
             Services & Initiatives
           </h1>
           <p className="text-lg text-tvk-dark/70 leading-relaxed">
-            Explore the public welfare services, infrastructure projects, and community initiatives engineered by Prasanna TVK to build an equitable, technologically progressive Chennai.
+            Explore the public welfare services, infrastructure projects, and community initiatives engineered by S.M.P Suresh TVK to build an equitable, technologically progressive Chennai.
           </p>
           <p className="text-sm text-tvk-dark/50">
             Our commitment is to serve. Explore the various initiatives and support programs designed to improve the quality of life for every citizen in our constituency.
@@ -143,8 +143,8 @@ export const Services: React.FC = () => {
               Submit a Public Petition
               <ArrowRight className="w-5 h-5 text-tvk-yellow" />
             </Link>
-            <Link to="/join-tvk" className="px-8 py-4 bg-transparent hover:bg-white/10 text-white border border-white/20 font-bold rounded-xl transition-colors flex items-center justify-center gap-2">
-              Join TVK Membership
+            <Link to="/contact" className="px-8 py-4 bg-transparent hover:bg-white/10 text-white border border-white/20 font-bold rounded-xl transition-colors flex items-center justify-center gap-2">
+              Contact Us
               <ArrowRight className="w-5 h-5 text-white" />
             </Link>
           </div>

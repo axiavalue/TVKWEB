@@ -99,14 +99,14 @@ export const Contact: React.FC = () => {
   return (
     <>
       <SEO 
-        title="Contact Prasanna TVK | Constituency Office" 
-        description="Get in touch with S. Prasanna's constituency cell in Velachery, Chennai. Find helpline numbers, address details, and submit direct enquiries."
+        title="Contact S.M.P Suresh TVK | Constituency Office" 
+        description="Get in touch with S.M.P Suresh's constituency cell in Velachery, Chennai. Find helpline numbers, address details, and submit direct enquiries."
         url="/contact"
         schema={{
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          "name": "Prasanna TVK - Political Office",
-          "description": "Constituency office of Prasanna TVK in Velachery, Chennai.",
+          "name": "S.M.P Suresh TVK - Political Office",
+          "description": "Constituency office of S.M.P Suresh TVK in Velachery, Chennai.",
           "url": "https://www.prasannatvk.com/contact",
           "telephone": "+91-9884770108",
           "address": {
@@ -119,7 +119,7 @@ export const Contact: React.FC = () => {
         }}
       />
 
-      <section className="pt-32 md:pt-40 pb-20 bg-white">
+      <section className="pt-28 md:pt-32 pb-20 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row gap-16">
             {/* Left Box Info cards */}
@@ -132,7 +132,7 @@ export const Contact: React.FC = () => {
                   Contact <span className="text-tvk-red">Office</span>
                 </h1>
                 <p className="text-base text-tvk-dark/70 leading-relaxed font-sans">
-                  Have questions, grievances or want to volunteer? Reach out to S. Prasanna's headquarters office through any of the channels below.
+                  Have questions, grievances or want to volunteer? Reach out to S.M.P Suresh's headquarters office through any of the channels below.
                 </p>
               </div>
 

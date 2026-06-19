@@ -171,11 +171,11 @@ export const Petition: React.FC = () => {
     <>
       <SEO 
         title="Submit a Petition | Action Center" 
-        description="Voice your concerns and submit petitions directly to TVK member Prasanna for community infrastructure improvements and grievance resolution."
+        description="Voice your concerns and submit petitions directly to TVK member S.M.P Suresh for community infrastructure improvements and grievance resolution."
         url="/petition"
       />
 
-      <section className="pt-32 md:pt-40 pb-20 bg-white">
+      <section className="pt-28 md:pt-32 pb-20 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row gap-16">
             {/* Left information sidebar */}
@@ -441,7 +441,7 @@ export const Petition: React.FC = () => {
                 Track Your Submissions
               </h2>
               <p className="text-sm text-tvk-dark/60 leading-relaxed max-w-2xl">
-                Every grievance filed with S. Prasanna's constituency cell is immediately allocated a Tracking Index. Below is your local browser session cache of active requests.
+                Every grievance filed with S.M.P Suresh's constituency cell is immediately allocated a Tracking Index. Below is your local browser session cache of active requests.
               </p>
             </div>
 

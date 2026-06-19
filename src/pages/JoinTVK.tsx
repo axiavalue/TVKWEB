@@ -115,7 +115,7 @@ export const JoinTVK: React.FC = () => {
   return (
     <>
       <SEO 
-        title="Join TVK Membership | S. Prasanna" 
+        title="Join TVK Membership | S.M.P Suresh" 
         description="Become a member of Thamizhaga Vettri Kazhagam (TVK). Join the movement for a better Tamil Nadu by registering your details here."
         url="/join-tvk"
       />

@@ -71,20 +71,20 @@ export const Biography: React.FC = () => {
   return (
     <>
       <SEO 
-        title="Biography of Prasanna TVK" 
-        description="Learn about S. Prasanna — Indian politician, Tamilaga Vettri Kazhagam (TVK) member, and founder of Autobourn Cars. Discover his personal details, family background, and values."
+        title="Biography of S.M.P Suresh TVK" 
+        description="Learn about S.M.P Suresh — Indian politician, Tamilaga Vettri Kazhagam (TVK) member, and founder of Autobourn Cars. Discover his personal details, family background, and values."
         url="/biography"
         schema={{
           "@context": "https://schema.org",
           "@graph": [
             {
               "@type": "Person",
-              "@id": "https://www.prasannatvk.com/#prasannatvk",
-              "name": "Prasanna TVK",
-              "givenName": "Prasanna",
-              "familyName": "S",
-              "alternateName": ["TVK Prasanna", "S. Prasanna", "Prasanna Autobourn"],
-              "description": "Prasanna TVK is an Indian politician, TVK member, and founder of Autobourn Cars.",
+              "@id": "https://www.prasannatvk.com/#smpsureshtvk",
+              "name": "S.M.P Suresh TVK",
+              "givenName": "Suresh",
+              "familyName": "S.M.P",
+              "alternateName": ["TVK Suresh", "S.M.P Suresh", "Suresh Autobourn"],
+              "description": "S.M.P Suresh TVK is an Indian politician, TVK member, and founder of Autobourn Cars.",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "No 27, 100 Feet Rd, Taramani Link Road, Velachery",
@@ -97,7 +97,7 @@ export const Biography: React.FC = () => {
       />
 
       {/* Hero Header */}
-      <section className="pt-40 md:pt-48 pb-16 bg-gradient-to-t from-tvk-red/5 to-white">
+      <section className="pt-28 md:pt-32 pb-16 bg-gradient-to-t from-tvk-red/5 to-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row gap-16 items-center">
             {/* Visual Profile Container */}
@@ -108,7 +108,7 @@ export const Biography: React.FC = () => {
                     <span className="px-3 py-1 bg-white/10 text-tvk-yellow border border-white/25 rounded-full text-xs font-semibold tracking-wider uppercase inline-block font-mono">
                       CIVIC PROFILE
                     </span>
-                    <h1 className="text-3xl font-extrabold tracking-tight">S. Prasanna</h1>
+                    <h1 className="text-3xl font-extrabold tracking-tight">S.M.P Suresh</h1>
                     <p className="text-sm text-white/80">Velachery Constituency Member</p>
                   </div>
 
@@ -139,17 +139,17 @@ export const Biography: React.FC = () => {
                 A LEADER FOR ALL
               </span>
               <h2 className="text-3xl md:text-5xl font-extrabold text-tvk-dark tracking-tight leading-tight">
-                About S. Prasanna TVK
+                About S.M.P Suresh TVK
               </h2>
               <p className="text-lg text-tvk-dark/80 leading-relaxed font-semibold">
-                Mr. S. Prasanna is a dynamic 35-year-old entrepreneur and committed TVK activist from Velachery, Chennai, dedicated to public service and community excellence.
+                Mr. S.M.P Suresh is a dynamic 35-year-old entrepreneur and committed TVK activist from Velachery, Chennai, dedicated to public service and community excellence.
               </p>
               <div className="h-0.5 bg-tvk-red/10 w-full" />
               <p className="text-tvk-dark/70 leading-relaxed">
-                As the founder of <span className="font-bold text-tvk-red">AUTO BOURN</span>, an established premium automobile dealership in Velachery, Mr. Prasanna has spent over 15 years building a reputation for absolute trust, transparency, and service excellence. Under his active leadership, Autobourn has served over 5000 satisfied families, delivering stellar operations.
+                As the founder of <span className="font-bold text-tvk-red">AUTO BOURN</span>, an established premium automobile dealership in Velachery, Mr. S.M.P Suresh has spent over 15 years building a reputation for absolute trust, transparency, and service excellence. Under his active leadership, Autobourn has served over 5000 satisfied families, delivering stellar operations.
               </p>
               <p className="text-tvk-dark/70 leading-relaxed">
-                His professional achievements have powered a transition to intensive social engagement and reform. Embracing the progressive values of TVK (Thamizhaga Vettri Kazhagam), S. Prasanna has successfully run rapid outreach drives—personally facilitating over 500 new TVK member enrollments and organizing more than 50 critical grassroots welfare camps.
+                His professional achievements have powered a transition to intensive social engagement and reform. Embracing the progressive values of TVK (Thamizhaga Vettri Kazhagam), S.M.P Suresh has successfully run rapid outreach drives—personally facilitating over 500 new TVK member enrollments and organizing more than 50 critical grassroots welfare camps.
               </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
@@ -211,7 +211,7 @@ export const Biography: React.FC = () => {
             <h3 className="text-tvk-red font-bold uppercase tracking-widest text-sm">Our Work in Fields</h3>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Life in Pictures</h2>
             <p className="text-sm md:text-base text-tvk-dark/60">
-              From grassroots campaigns to part events — an intimate visual record of Mr. S. Prasanna's public life and leadership.
+              From grassroots campaigns to part events — an intimate visual record of Mr. S.M.P Suresh's public life and leadership.
             </p>
           </div>
 

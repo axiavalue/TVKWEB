@@ -10,7 +10,7 @@ export const Home: React.FC = () => {
     {
       icon: <Award className="w-6 h-6 text-tvk-red" />,
       title: "Committed Service",
-      desc: "15+ years of trusted leadership in business and grassroots social involvement."
+      desc: "30+ years of trusted leadership in business and grassroots social involvement."
     },
     {
       icon: <Users className="w-6 h-6 text-tvk-red" />,
@@ -30,8 +30,8 @@ export const Home: React.FC = () => {
   ];
 
   const stats: StatItem[] = [
-    { value: "15+", label: "Years in Business" },
-    { value: "5000+", label: "Vehicles Sold" },
+    { value: "30+", label: "Years in Business" },
+    { value: "60+", label: "Members in SMP Petals Hub" },
     { value: "500+", label: "TVK Members Enrolled" },
     { value: "50+", label: "Welfare Programmes" }
   ];
@@ -102,14 +102,14 @@ export const Home: React.FC = () => {
 
   return (
     <>
-      <SEO 
-        title="Home | S. Prasanna TVK" 
-        description="Official website of Prasanna TVK, Tamilaga Vettri Kazhagam (TVK) politician & founder of Autobourn Cars. Explore his vision of committed, responsible, and purposeful leadership for Velachery and Chennai."
+      <SEO
+        title="Home | S.M.P Suresh TVK"
+        description="Official website of S.M.P Suresh TVK, Tamilaga Vettri Kazhagam (TVK) politician & founder of Autobourn Cars. Explore his vision of committed, responsible, and purposeful leadership for Velachery and Chennai."
         url="/"
       />
 
       {/* Hero Section */}
-      <section className="relative pt-36 pb-20 md:pt-48 md:pb-32 bg-gradient-to-t from-tvk-red/5 via-transparent to-transparent overflow-hidden">
+      <section className="relative pt-28 pb-16 md:pt-32 md:pb-24 bg-gradient-to-t from-tvk-red/5 via-transparent to-transparent overflow-hidden">
         {/* Decorative background vectors */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-tvk-red/5 rounded-full blur-[120px] -z-10" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-tvk-yellow/5 rounded-full blur-[100px] -z-10" />
@@ -118,22 +118,18 @@ export const Home: React.FC = () => {
           <div className="flex flex-col lg:flex-row gap-12 items-center">
             {/* Left Content Column */}
             <div className="w-full lg:w-1/2 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-tvk-red/10 border border-tvk-red/20 rounded-full text-tvk-red text-sm font-bold uppercase tracking-wider">
-                <Sparkles className="w-4 h-4" />
-                Thamizhaga Vettri Kazhagam (TVK)
-              </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter text-tvk-dark leading-[1.1]">
                 Service with <span className="text-tvk-red">Commitment.</span><br />
                 Leadership with <span className="text-tvk-red">Responsibility.</span><br />
                 Politics with <span className="text-tvk-red">Purpose.</span>
               </h1>
               <p className="text-lg md:text-xl text-tvk-dark/70 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Prasanna TVK is an Indian politician, active TVK member, and the founder of Autobourn Cars, committed to the economic, social, and digital empowerment of our community.
+                S.M.P Suresh TVK is the Councillor Candidate for Ward 46, Perambur, committed to public welfare and community development. TVK member and founder of SMP Petals Hub, a trusted multi-branch brand serving the community with pride and dedication.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-                <Link to="/join-tvk" className="px-8 py-4 bg-tvk-red hover:bg-tvk-darkRed text-white rounded-xl text-center font-bold shadow-[0_10px_30px_rgba(145,9,5,0.25)] hover:shadow-[0_15px_40px_rgba(145,9,5,0.35)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                  Join TVK Movement
+                <Link to="/contact" className="px-8 py-4 bg-tvk-red hover:bg-tvk-darkRed text-white rounded-xl text-center font-bold shadow-[0_10px_30px_rgba(145,9,5,0.25)] hover:shadow-[0_15px_40px_rgba(145,9,5,0.35)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                  Contact Us
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link to="/petition" className="px-8 py-4 bg-white hover:bg-gray-50 border border-gray-100 text-tvk-dark rounded-xl text-center font-bold shadow-md hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
@@ -149,21 +145,15 @@ export const Home: React.FC = () => {
                 {/* Visual Representation Graphic */}
                 <div className="absolute inset-0 bg-black/40 mix-blend-multiply" />
                 <div className="absolute bottom-0 p-8 text-white space-y-3 z-10 w-full bg-gradient-to-t from-black/80 via-black/40 to-transparent">
-                  <h3 className="text-3xl font-extrabold tracking-tight">S. Prasanna TVK</h3>
                   <p className="text-tvk-yellow font-bold uppercase tracking-widest text-sm">Politician & Entrepreneur</p>
-                  <p className="text-sm opacity-90 leading-relaxed">Dedicated to the empowerment of Velachery and a better Tamil Nadu.</p>
+                  <p className="text-sm opacity-90 leading-relaxed">Dedicated to the empowerment of Perambur and a better Tamil Nadu.</p>
                 </div>
-                {/* Simulated Beautiful Stylized Profile Representation */}
-                <div className="w-full h-full flex items-center justify-center bg-tvk-red/10">
-                  <div className="text-center p-6 space-y-4">
-                    <div className="w-24 h-24 mx-auto bg-white/10 rounded-full flex items-center justify-center backdrop-blur-md border border-white/20">
-                      <Landmark className="w-12 h-12 text-tvk-yellow" />
-                    </div>
-                    <div className="text-white font-mono text-sm tracking-widest bg-black/20 px-3 py-1.5 rounded-full inline-block">
-                      VELACHERY, CHENNAI
-                    </div>
-                  </div>
-                </div>
+                {/* Profile Photo */}
+                <img
+                  src="/TVKWEB/profile.png"
+                  alt="S.M.P Suresh TVK"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
             </div>
           </div>
@@ -190,12 +180,11 @@ export const Home: React.FC = () => {
             <div className="w-full lg:w-1/2">
               <div className="relative p-4 md:p-8 bg-tvk-red/5 rounded-3xl border border-tvk-red/10 overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-tvk-yellow/10 rounded-full blur-2xl" />
-                <h3 className="text-tvk-red font-bold uppercase tracking-widest text-sm mb-2">Who We Are</h3>
                 <h2 className="text-3xl md:text-4xl font-extrabold mb-6 leading-tight">
                   A Leader Rooted in Grassroots Public Welfare
                 </h2>
                 <p className="text-tvk-dark/70 leading-relaxed mb-6">
-                  Mr. S. Prasanna is a 35-year-old entrepreneur and TVK member from Velachery, Chennai. As the founder of <span className="font-bold text-tvk-red">AUTO BOURN</span>, he has spent over 15 years building trust through service — first in business, now in public life.
+                  Mr. S.M.P Suresh is a 30-year-old entrepreneur and TVK member from Perambur, Chennai. As the founder of <span className="font-bold text-tvk-red">SMP Petals Hub</span>, he has spent over 30 years building trust through service — first in business, now in public life.
                 </p>
                 <p className="text-tvk-dark/70 leading-relaxed mb-8">
                   His campaign is built on one belief: that genuine leadership means being present, being accountable, and delivering real change to every household in the constituency.
@@ -257,7 +246,7 @@ export const Home: React.FC = () => {
 
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-2xl mx-auto text-center mb-16 space-y-4">
-            <h3 className="text-tvk-yellow font-bold uppercase tracking-widest text-sm">Constituency Vision</h3>
+            <h3 className="text-white font-bold uppercase tracking-widest text-sm">Constituency Vision</h3>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">Our Agenda</h2>
             <p className="text-base text-white/60 max-w-lg mx-auto leading-relaxed">
               Six areas where we will deliver measurable change from day one inside Velachery and the surrounding wards.
@@ -327,7 +316,7 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
-                text: "During the floods, we had no drinking water or groceries. Prasanna and his team personally waded through sludge to coordinate relief for over 600 of us in Velachery.",
+                text: "During the floods, we had no drinking water or groceries. S.M.P Suresh and his team personally waded through sludge to coordinate relief for over 600 of us in Velachery.",
                 author: "M. Elumalai",
                 role: "Local Shop Owner, Velachery"
               },
@@ -337,7 +326,7 @@ export const Home: React.FC = () => {
                 role: "Self-Employed Tailor"
               },
               {
-                text: "Our street lighting problems had been ignored for months. Following a campaign lead by S. Prasanna with active grievance petitioning, the municipal lines were re-laid within a week.",
+                text: "Our street lighting problems had been ignored for months. Following a campaign lead by S.M.P Suresh with active grievance petitioning, the municipal lines were re-laid within a week.",
                 author: "K. Raghunathan",
                 role: "Retired Postal Employee"
               }
@@ -364,11 +353,11 @@ export const Home: React.FC = () => {
             Be part of the Thamizhaga Vettri Kazhagam Movement!
           </h2>
           <p className="text-base text-white/80 max-w-xl mx-auto leading-relaxed">
-            Every voice counts, every effort transforms. Join hands with TVK member Mr. S. Prasanna to deliver rapid, structured, digitised welfare campaigns to your municipal wards.
+            Every voice counts, every effort transforms. Join hands with TVK member Mr. S.M.P Suresh to deliver rapid, structured, digitised welfare campaigns to your municipal wards.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link to="/join-tvk" className="px-8 py-4 bg-tvk-yellow hover:bg-yellow-400 text-tvk-dark font-extrabold rounded-xl shadow-lg transition-transform hover:-translate-y-0.5">
-              Enroll As TVK Member
+            <Link to="/contact" className="px-8 py-4 bg-tvk-yellow hover:bg-yellow-400 text-tvk-dark font-extrabold rounded-xl shadow-lg transition-transform hover:-translate-y-0.5">
+              Contact Us
             </Link>
             <Link to="/contact" className="px-8 py-4 bg-transparent hover:bg-white/10 text-white border border-white/20 font-extrabold rounded-xl transition-colors">
               Contact Helpline

@@ -11,14 +11,14 @@ const RouterContext = createContext<RouterContextType | undefined>(undefined);
 export const RouterProvider = ({ children }: { children: ReactNode }) => {
   const [currentPath, setCurrentPath] = useState<PageRoute>(() => {
     const path = window.location.pathname as PageRoute;
-    const validPaths: PageRoute[] = ['/', '/biography', '/services', '/petition', '/join-tvk', '/contact'];
+    const validPaths: PageRoute[] = ['/', '/biography', '/services', '/petition', '/contact'];
     return validPaths.includes(path) ? path : '/';
   });
 
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname as PageRoute;
-      const validPaths: PageRoute[] = ['/', '/biography', '/services', '/petition', '/join-tvk', '/contact'];
+      const validPaths: PageRoute[] = ['/', '/biography', '/services', '/petition', '/contact'];
       if (validPaths.includes(path)) {
         setCurrentPath(path);
       } else {

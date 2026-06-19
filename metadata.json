@@ -1,6 +1,6 @@
 {
-  "name": "Prasanna TVK",
-  "description": "Official website of Prasanna TVK, politician, TVK member, and founder of Autobourn Cars, offering biography, services, petitions, and membership.",
+  "name": "S.M.P Suresh TVK",
+  "description": "Official website of S.M.P Suresh TVK, politician, TVK member, and founder of Autobourn Cars, offering biography, services, petitions, and membership.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
