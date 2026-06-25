@@ -72,8 +72,8 @@ const MainLayout: React.FC = () => {
             <PillNav
               items={pillNavItems}
               activeHref={currentPath}
-              baseColor="#1a0a0a"
-              pillColor="#910905"
+              baseColor="#910905"
+              pillColor="#7f1a15"
               hoveredPillTextColor="#fff"
               pillTextColor="#fff"
               initialLoadAnimation={false}

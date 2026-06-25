@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Award, Users, ShieldAlert, HeartHandshake, Briefcase, Car, Trophy, Landmark, ArrowRight, Eye, Sparkles, AlertCircle } from 'lucide-react';
 import { SEO } from '../components/SEO';
@@ -6,6 +6,64 @@ import { Link } from '../components/Router';
 import { StatItem, TimelineEvent } from '../types';
 
 export const Home: React.FC = () => {
+  const [processedImageSrc, setProcessedImageSrc] = useState<string>('');
+
+  useEffect(() => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+
+      // Color #eaeaea background removal with feathering for smooth boundaries
+      const targetR = 234;
+      const targetG = 234;
+      const targetB = 234;
+      
+      const minTolerance = 30; // Fully transparent threshold
+      const maxTolerance = 52; // Fully opaque threshold
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+
+        // Euclidean color distance
+        const dist = Math.sqrt(
+          Math.pow(r - targetR, 2) +
+          Math.pow(g - targetG, 2) +
+          Math.pow(b - targetB, 2)
+        );
+
+        if (dist < minTolerance) {
+          data[i + 3] = 0; // Fully transparent
+        } else if (dist < maxTolerance) {
+          // Smooth transition (alpha blending)
+          const ratio = (dist - minTolerance) / (maxTolerance - minTolerance);
+          data[i + 3] = Math.round(ratio * 255);
+        }
+        // If dist >= maxTolerance, it remains fully opaque (data[i+3] is unchanged)
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+      setProcessedImageSrc(canvas.toDataURL('image/png'));
+    };
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = '/tvk_drawing.jpg';
+    };
+    img.src = '/TVKWEB/tvk_drawing.jpg';
+  }, []);
+
   const whyCommitted = [
     {
       icon: <Award className="w-6 h-6 text-tvk-red" />,
@@ -114,10 +172,33 @@ export const Home: React.FC = () => {
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-tvk-red/5 rounded-full blur-[120px] -z-10" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-tvk-yellow/5 rounded-full blur-[100px] -z-10" />
 
+        {/* TVK Drawing watermark behind words */}
+        {processedImageSrc && (
+          <motion.div 
+            className="absolute left-0 bottom-0 md:bottom-4 lg:left-8 w-[280px] sm:w-[350px] md:w-[480px] lg:w-[500px] opacity-45 md:opacity-55 pointer-events-none -z-10 select-none"
+            animate={{
+              y: [0, -12, 0],
+              rotate: [0, 1.5, -1.5, 0],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          >
+            <img 
+              src={processedImageSrc} 
+              alt="TVK Leader Flag Background" 
+              className="w-full h-auto object-contain"
+            />
+          </motion.div>
+        )}
+
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row gap-12 items-center">
             {/* Left Content Column */}
             <div className="w-full lg:w-1/2 space-y-6 text-center lg:text-left">
+
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter text-tvk-dark leading-[1.1]">
                 Service with <span className="text-tvk-red">Commitment.</span><br />
                 Leadership with <span className="text-tvk-red">Responsibility.</span><br />
@@ -141,18 +222,12 @@ export const Home: React.FC = () => {
 
             {/* Right Graphics/Photo Column */}
             <div className="w-full lg:w-1/2 flex justify-center">
-              <div className="relative w-full max-w-md aspect-square md:aspect-[4/5] rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl skew-y-1 hover:skew-y-0 transition-transform duration-700 bg-gradient-to-br from-tvk-red/80 to-tvk-dark">
-                {/* Visual Representation Graphic */}
-                <div className="absolute inset-0 bg-black/40 mix-blend-multiply" />
-                <div className="absolute bottom-0 p-8 text-white space-y-3 z-10 w-full bg-gradient-to-t from-black/80 via-black/40 to-transparent">
-                  <p className="text-tvk-yellow font-bold uppercase tracking-widest text-sm">Politician & Entrepreneur</p>
-                  <p className="text-sm opacity-90 leading-relaxed">Dedicated to the empowerment of Perambur and a better Tamil Nadu.</p>
-                </div>
+              <div className="relative w-full max-w-md aspect-square md:aspect-[4/5] rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl skew-y-1 hover:skew-y-0 transition-transform duration-700 bg-white">
                 {/* Profile Photo */}
                 <img
                   src="/TVKWEB/profile.png"
                   alt="S.M.P Suresh TVK"
-                  className="w-full h-full object-cover object-top"
+                  className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
                 />
               </div>
             </div>
@@ -240,33 +315,33 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Our Agenda Section */}
-      <section className="py-20 md:py-32 bg-tvk-dark text-white relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-tvk-red/10 rounded-full blur-[140px] -z-10" />
+      <section className="py-20 md:py-32 bg-gray-50 text-tvk-dark relative overflow-hidden border-y border-gray-100">
+        <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-tvk-red/5 rounded-full blur-[140px] -z-10" />
         <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-tvk-yellow/5 rounded-full blur-[120px] -z-10" />
 
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-2xl mx-auto text-center mb-16 space-y-4">
-            <h3 className="text-white font-bold uppercase tracking-widest text-sm">Constituency Vision</h3>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">Our Agenda</h2>
-            <p className="text-base text-white/60 max-w-lg mx-auto leading-relaxed">
+            <h3 className="text-tvk-red font-bold uppercase tracking-widest text-sm">Constituency Vision</h3>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-tvk-dark">Our Agenda</h2>
+            <p className="text-base text-tvk-dark/65 max-w-lg mx-auto leading-relaxed">
               Six areas where we will deliver measurable change from day one inside Velachery and the surrounding wards.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {agenda.map((item, i) => (
-              <div key={i} className="p-8 bg-white/5 border border-white/10 rounded-2xl hover:border-tvk-yellow/30 transition-all hover:-translate-y-1">
-                <div className="w-12 h-12 bg-tvk-red/80 rounded-xl flex items-center justify-center mb-6 shadow-[0_6px_20px_rgba(145,9,5,0.3)]">
+              <div key={i} className="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md hover:border-tvk-red/20 transition-all hover:-translate-y-1">
+                <div className="w-12 h-12 bg-tvk-red rounded-xl flex items-center justify-center mb-6 shadow-md shadow-tvk-red/10">
                   {item.icon}
                 </div>
-                <h4 className="text-xl font-bold mb-3 text-white">{item.title}</h4>
-                <p className="text-sm text-white/70 leading-relaxed">{item.desc}</p>
+                <h4 className="text-xl font-bold mb-3 text-tvk-dark">{item.title}</h4>
+                <p className="text-sm text-tvk-dark/70 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-16 text-center">
-            <Link to="/services" className="inline-flex items-center gap-2 text-tvk-yellow hover:text-white font-bold transition-colors">
+            <Link to="/services" className="inline-flex items-center gap-2 text-tvk-red hover:text-tvk-darkRed font-bold transition-colors">
               Explore Our Public Welfare Services & Initiatives
               <ArrowRight className="w-4 h-4" />
             </Link>
@@ -346,20 +421,20 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Bottom CTA section */}
-      <section className="py-20 bg-tvk-red text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-tvk-red/5 via-tvk-darkRed/95 to-tvk-dark -z-10" />
+      <section className="py-20 bg-gray-50 text-tvk-dark relative overflow-hidden border-t border-gray-100">
+        <div className="absolute inset-0 bg-gradient-to-tr from-tvk-red/5 via-transparent to-tvk-yellow/5 -z-10" />
         <div className="container mx-auto px-4 md:px-6 text-center space-y-8 max-w-3xl">
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-tvk-dark">
             Be part of the Thamizhaga Vettri Kazhagam Movement!
           </h2>
-          <p className="text-base text-white/80 max-w-xl mx-auto leading-relaxed">
+          <p className="text-base text-tvk-dark/70 max-w-xl mx-auto leading-relaxed">
             Every voice counts, every effort transforms. Join hands with TVK member Mr. S.M.P Suresh to deliver rapid, structured, digitised welfare campaigns to your municipal wards.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link to="/contact" className="px-8 py-4 bg-tvk-yellow hover:bg-yellow-400 text-tvk-dark font-extrabold rounded-xl shadow-lg transition-transform hover:-translate-y-0.5">
+            <Link to="/contact" className="px-8 py-4 bg-tvk-red hover:bg-tvk-darkRed text-white font-extrabold rounded-xl shadow-lg transition-transform hover:-translate-y-0.5">
               Contact Us
             </Link>
-            <Link to="/contact" className="px-8 py-4 bg-transparent hover:bg-white/10 text-white border border-white/20 font-extrabold rounded-xl transition-colors">
+            <Link to="/contact" className="px-8 py-4 bg-white hover:bg-gray-50 text-tvk-dark border border-gray-200 font-extrabold rounded-xl transition-all shadow-sm">
               Contact Helpline
             </Link>
           </div>
