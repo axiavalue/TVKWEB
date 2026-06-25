@@ -1,68 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import React from 'react';
 import { Award, Users, ShieldAlert, HeartHandshake, Briefcase, Car, Trophy, Landmark, ArrowRight, Eye, Sparkles, AlertCircle } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { Link } from '../components/Router';
 import { StatItem, TimelineEvent } from '../types';
 
 export const Home: React.FC = () => {
-  const [processedImageSrc, setProcessedImageSrc] = useState<string>('');
-
-  useEffect(() => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0);
-
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = imgData.data;
-
-      // Color #eaeaea background removal with feathering for smooth boundaries
-      const targetR = 234;
-      const targetG = 234;
-      const targetB = 234;
-      
-      const minTolerance = 30; // Fully transparent threshold
-      const maxTolerance = 52; // Fully opaque threshold
-
-      for (let i = 0; i < data.length; i += 4) {
-        const r = data[i];
-        const g = data[i + 1];
-        const b = data[i + 2];
-
-        // Euclidean color distance
-        const dist = Math.sqrt(
-          Math.pow(r - targetR, 2) +
-          Math.pow(g - targetG, 2) +
-          Math.pow(b - targetB, 2)
-        );
-
-        if (dist < minTolerance) {
-          data[i + 3] = 0; // Fully transparent
-        } else if (dist < maxTolerance) {
-          // Smooth transition (alpha blending)
-          const ratio = (dist - minTolerance) / (maxTolerance - minTolerance);
-          data[i + 3] = Math.round(ratio * 255);
-        }
-        // If dist >= maxTolerance, it remains fully opaque (data[i+3] is unchanged)
-      }
-
-      ctx.putImageData(imgData, 0, 0);
-      setProcessedImageSrc(canvas.toDataURL('image/png'));
-    };
-    img.onerror = () => {
-      img.onerror = null;
-      img.src = '/tvk_drawing.jpg';
-    };
-    img.src = '/TVKWEB/tvk_drawing.jpg';
-  }, []);
 
   const whyCommitted = [
     {
@@ -96,32 +38,32 @@ export const Home: React.FC = () => {
 
   const agenda = [
     {
-      icon: <Briefcase className="w-6 h-6 text-tvk-white" />,
+      icon: <Briefcase className="w-6 h-6 text-white" />,
       title: "Youth Employment",
       desc: "Creating local job opportunities and skilling programs for young people in Chennai."
     },
     {
-      icon: <Sparkles className="w-6 h-6 text-tvk-white" />,
+      icon: <Sparkles className="w-6 h-6 text-white" />,
       title: "Digital Access",
       desc: "Bridging the digital divide with free internet hubs and tech literacy drives."
     },
     {
-      icon: <Landmark className="w-6 h-6 text-tvk-white" />,
+      icon: <Landmark className="w-6 h-6 text-white" />,
       title: "Better Infrastructure",
       desc: "Faster roads, reliable water supply, and smart street lighting in every ward."
     },
     {
-      icon: <HeartHandshake className="w-6 h-6 text-tvk-white" />,
+      icon: <HeartHandshake className="w-6 h-6 text-white" />,
       title: "Healthcare for All",
       desc: "Free medical camps and government health scheme facilitation across the constituency."
     },
     {
-      icon: <Users className="w-6 h-6 text-tvk-white" />,
+      icon: <Users className="w-6 h-6 text-white" />,
       title: "Women Safety",
       desc: "Strict monitoring of women safety and empowerment through SHG support networks."
     },
     {
-      icon: <Trophy className="w-6 h-6 text-tvk-white" />,
+      icon: <Trophy className="w-6 h-6 text-white" />,
       title: "Senior Citizen Support",
       desc: "Expedited pension processing and dedicated helpdesks for senior citizens."
     }
@@ -162,7 +104,7 @@ export const Home: React.FC = () => {
     <>
       <SEO
         title="Home | S.M.P Suresh TVK"
-        description="Official website of S.M.P Suresh TVK, Tamilaga Vettri Kazhagam (TVK) politician & founder of Autobourn Cars. Explore his vision of committed, responsible, and purposeful leadership for Velachery and Chennai."
+        description="Official website of S.M.P Suresh TVK, Tamilaga Vettri Kazhagam (TVK) politician & founder of Autobourn Cars. Explore his vision of committed, responsible, and purposeful leadership for Vyasarpadi and Chennai."
         url="/"
       />
 
@@ -172,40 +114,29 @@ export const Home: React.FC = () => {
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-tvk-red/5 rounded-full blur-[120px] -z-10" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-tvk-yellow/5 rounded-full blur-[100px] -z-10" />
 
-        {/* TVK Drawing watermark behind words */}
-        {processedImageSrc && (
-          <motion.div 
-            className="absolute left-0 bottom-0 md:bottom-4 lg:left-8 w-[280px] sm:w-[350px] md:w-[480px] lg:w-[500px] opacity-45 md:opacity-55 pointer-events-none -z-10 select-none"
-            animate={{
-              y: [0, -12, 0],
-              rotate: [0, 1.5, -1.5, 0],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          >
-            <img 
-              src={processedImageSrc} 
-              alt="TVK Leader Flag Background" 
-              className="w-full h-auto object-contain"
-            />
-          </motion.div>
-        )}
-
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row gap-12 items-center">
-            {/* Left Content Column */}
-            <div className="w-full lg:w-1/2 space-y-6 text-center lg:text-left">
+            {/* Left Graphics/Photo Column */}
+            <div className="w-full lg:w-1/2 flex justify-center order-last lg:order-first">
+              <div className="relative w-full max-w-md aspect-square md:aspect-[4/5] rounded-none overflow-hidden border-8 border-white skew-y-1 hover:skew-y-0 transition-transform duration-700 bg-white">
+                {/* Profile Photo */}
+                <img
+                  src="/TVKWEB/profile.png"
+                  alt="S.M.P Suresh TVK"
+                  className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105 brightness-[1.12] saturate-[1.05] contrast-[1.02]"
+                />
+              </div>
+            </div>
 
+            {/* Right Content Column */}
+            <div className="w-full lg:w-1/2 space-y-6 text-center lg:text-left order-first lg:order-last">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter text-tvk-dark leading-[1.1]">
                 Service with <span className="text-tvk-red">Commitment.</span><br />
                 Leadership with <span className="text-tvk-red">Responsibility.</span><br />
                 Politics with <span className="text-tvk-red">Purpose.</span>
               </h1>
               <p className="text-lg md:text-xl text-tvk-dark/70 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                S.M.P Suresh TVK is the Councillor Candidate for Ward 46, Perambur, committed to public welfare and community development. TVK member and founder of SMP Petals Hub, a trusted multi-branch brand serving the community with pride and dedication.
+                <strong className="font-bold text-tvk-dark">S.M.P.suresh</strong> is a TVK member committed to public welfare and community development, and founder of SMP Petals Hub, a trusted multi-branch brand serving the community with pride and dedication.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
@@ -217,18 +148,6 @@ export const Home: React.FC = () => {
                   Submit a Petition
                   <Eye className="w-5 h-5 text-tvk-red" />
                 </Link>
-              </div>
-            </div>
-
-            {/* Right Graphics/Photo Column */}
-            <div className="w-full lg:w-1/2 flex justify-center">
-              <div className="relative w-full max-w-md aspect-square md:aspect-[4/5] rounded-[2.5rem] overflow-hidden border-8 border-white shadow-2xl skew-y-1 hover:skew-y-0 transition-transform duration-700 bg-white">
-                {/* Profile Photo */}
-                <img
-                  src="/TVKWEB/profile.png"
-                  alt="S.M.P Suresh TVK"
-                  className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
-                />
               </div>
             </div>
           </div>
@@ -259,7 +178,7 @@ export const Home: React.FC = () => {
                   A Leader Rooted in Grassroots Public Welfare
                 </h2>
                 <p className="text-tvk-dark/70 leading-relaxed mb-6">
-                  Mr. S.M.P Suresh is a 30-year-old entrepreneur and TVK member from Perambur, Chennai. As the founder of <span className="font-bold text-tvk-red">SMP Petals Hub</span>, he has spent over 30 years building trust through service — first in business, now in public life.
+                  Mr. <strong className="font-bold text-tvk-dark">S.M.P.suresh</strong> is a 30-year-old entrepreneur and TVK member from Perambur, Chennai. As the founder of <span className="font-bold text-tvk-red">SMP Petals Hub</span>, he has spent over 30 years building trust through service — first in business, now in public life.
                 </p>
                 <p className="text-tvk-dark/70 leading-relaxed mb-8">
                   His campaign is built on one belief: that genuine leadership means being present, being accountable, and delivering real change to every household in the constituency.
@@ -324,7 +243,7 @@ export const Home: React.FC = () => {
             <h3 className="text-tvk-red font-bold uppercase tracking-widest text-sm">Constituency Vision</h3>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-tvk-dark">Our Agenda</h2>
             <p className="text-base text-tvk-dark/65 max-w-lg mx-auto leading-relaxed">
-              Six areas where we will deliver measurable change from day one inside Velachery and the surrounding wards.
+              Six areas where we will deliver measurable change from day one inside Vyasarpadi and the surrounding wards.
             </p>
           </div>
 
@@ -391,9 +310,9 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
-                text: "During the floods, we had no drinking water or groceries. S.M.P Suresh and his team personally waded through sludge to coordinate relief for over 600 of us in Velachery.",
+                text: <>During the floods, we had no drinking water or groceries. <strong className="font-bold text-tvk-dark">S.M.P.suresh</strong> and his team personally waded through sludge to coordinate relief for over 600 of us in Vyasarpadi.</>,
                 author: "M. Elumalai",
-                role: "Local Shop Owner, Velachery"
+                role: "Local Shop Owner, Vyasarpadi"
               },
               {
                 text: "I received a livelihood support sewing machine on Anjalai Ammal Memorial Day. It has enabled me and my children to earn a stable livelihood with pride.",
@@ -401,7 +320,7 @@ export const Home: React.FC = () => {
                 role: "Self-Employed Tailor"
               },
               {
-                text: "Our street lighting problems had been ignored for months. Following a campaign lead by S.M.P Suresh with active grievance petitioning, the municipal lines were re-laid within a week.",
+                text: <>Our street lighting problems had been ignored for months. Following a campaign lead by <strong className="font-bold text-tvk-dark">S.M.P.suresh</strong> with active grievance petitioning, the municipal lines were re-laid within a week.</>,
                 author: "K. Raghunathan",
                 role: "Retired Postal Employee"
               }
@@ -428,7 +347,7 @@ export const Home: React.FC = () => {
             Be part of the Thamizhaga Vettri Kazhagam Movement!
           </h2>
           <p className="text-base text-tvk-dark/70 max-w-xl mx-auto leading-relaxed">
-            Every voice counts, every effort transforms. Join hands with TVK member Mr. S.M.P Suresh to deliver rapid, structured, digitised welfare campaigns to your municipal wards.
+            Every voice counts, every effort transforms. Join hands with TVK member Mr. <strong className="font-bold text-tvk-dark">S.M.P.suresh</strong> to deliver rapid, structured, digitised welfare campaigns to your municipal wards.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link to="/contact" className="px-8 py-4 bg-tvk-red hover:bg-tvk-darkRed text-white font-extrabold rounded-xl shadow-lg transition-transform hover:-translate-y-0.5">

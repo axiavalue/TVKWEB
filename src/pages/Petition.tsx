@@ -220,7 +220,7 @@ export const Petition: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-tvk-dark mb-1">Collective Impact</h3>
-                    <p className="text-sm text-tvk-dark/60 leading-relaxed">Shared concerns help us prioritize issues that affect the most people in Velachery.</p>
+                    <p className="text-sm text-tvk-dark/60 leading-relaxed">Shared concerns help us prioritize issues that affect the most people in Vyasarpadi.</p>
                   </div>
                 </div>
               </div>
@@ -431,69 +431,6 @@ export const Petition: React.FC = () => {
                 )}
               </AnimatePresence>
             </div>
-          </div>
-
-          {/* Persistent Tracking Panel (Unique addition to deliver the Promised "Trackable Progress") */}
-          <div className="mt-20 border-t border-gray-100 pt-16">
-            <div className="text-center md:text-left space-y-4 mb-8">
-              <h2 className="text-2xl font-extrabold tracking-tight text-tvk-dark flex items-center justify-center md:justify-start gap-2">
-                <Inbox className="w-6 h-6 text-tvk-red animate-pulse" />
-                Track Your Submissions
-              </h2>
-              <p className="text-sm text-tvk-dark/60 leading-relaxed max-w-2xl">
-                Every grievance filed with S.M.P Suresh's constituency cell is immediately allocated a Tracking Index. Below is your local browser session cache of active requests.
-              </p>
-            </div>
-
-            {history.length > 0 ? (
-              <div className="bg-white border border-tvk-red/5 rounded-2xl overflow-hidden shadow-sm">
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-sm text-tvk-dark">
-                    <thead className="bg-tvk-red/5 font-bold border-b border-tvk-red/10 text-xs uppercase tracking-wider">
-                      <tr>
-                        <th className="p-4">Petition ID</th>
-                        <th className="p-4">Submitted On</th>
-                        <th className="p-4">Locality</th>
-                        <th className="p-4">Title</th>
-                        <th className="p-4">Status</th>
-                        <th className="p-4">Attached Documents</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100 font-medium text-xs">
-                      {history.map((pet) => (
-                        <tr key={pet.id} className="hover:bg-gray-50/50 transition-colors">
-                          <td className="p-4 font-mono font-bold text-tvk-red">{pet.id}</td>
-                          <td className="p-4 text-tvk-dark/50 font-semibold">{pet.timestamp}</td>
-                          <td className="p-4 text-tvk-dark">{pet.locality}</td>
-                          <td className="p-4 text-tvk-dark font-semibold">{pet.title}</td>
-                          <td className="p-4">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-tvk-yellow/10 text-tvk-yellow border border-tvk-yellow/20 font-bold uppercase text-[9px] tracking-wider rounded-full">
-                              <Clock className="w-3 h-3" />
-                              {pet.status}
-                            </span>
-                          </td>
-                          <td className="p-4 text-tvk-dark/50">
-                            {pet.fileNames.length > 0 ? (
-                              <span className="font-mono text-[10px] bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-md inline-block">
-                                {pet.fileNames.length} Files Attached
-                              </span>
-                            ) : (
-                              <span className="opacity-40">-</span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            ) : (
-              <div className="text-center py-16 bg-gray-50 rounded-2xl border border-dashed border-gray-200 max-w-md mx-auto">
-                <Inbox className="w-12 h-12 text-tvk-red/30 mx-auto mb-3" />
-                <h4 className="font-bold text-tvk-dark mb-1">No file history found in this explorer</h4>
-                <p className="text-xs text-tvk-dark/50 px-6">Submit a petition above, and the database tracking engine will render its live index status here.</p>
-              </div>
-            )}
           </div>
         </div>
       </section>

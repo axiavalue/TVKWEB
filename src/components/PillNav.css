@@ -108,7 +108,20 @@
 }
 
 .pill.is-active {
-  background: var(--pill-active-bg, #7f1a15);
+  background: #eab308;
+  color: #1a0a0a;
+}
+
+.pill.is-active .hover-circle {
+  background: #1a0a0a;
+}
+
+.pill.is-active .pill-label-hover {
+  color: #fff;
+}
+
+.pill.is-active ::after {
+  background: #eab308;
 }
 
 .pill.is-active::after {
@@ -128,12 +141,21 @@
 .pill.pill-cta {
   background: #eab308;
   color: #1a0a0a;
+  transition: all 0.3s ease;
 }
-.pill.pill-cta .hover-circle {
-  background: #1a0a0a;
+
+.pill.pill-cta:not(.is-active) {
+  background: transparent;
+  color: #eab308;
+  border: 2px solid #eab308;
 }
-.pill.pill-cta .pill-label-hover {
-  color: #fff;
+
+.pill.pill-cta:not(.is-active) .hover-circle {
+  background: #eab308;
+}
+
+.pill.pill-cta:not(.is-active) .pill-label-hover {
+  color: #1a0a0a;
 }
 
 .desktop-only {
@@ -220,7 +242,8 @@
 }
 
 .mobile-menu-popover .mobile-menu-link.is-active {
-  background-color: #7f1a15;
+  background-color: #eab308;
+  color: #1a0a0a;
 }
 
 .mobile-menu-popover .mobile-menu-link:hover {

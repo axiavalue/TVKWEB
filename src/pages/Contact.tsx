@@ -100,21 +100,21 @@ export const Contact: React.FC = () => {
     <>
       <SEO 
         title="Contact S.M.P Suresh TVK | Constituency Office" 
-        description="Get in touch with S.M.P Suresh's constituency cell in Velachery, Chennai. Find helpline numbers, address details, and submit direct enquiries."
+        description="Get in touch with S.M.P Suresh's constituency cell in Vyasarpadi, Chennai. Find helpline numbers, address details, and submit direct enquiries."
         url="/contact"
         schema={{
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           "name": "S.M.P Suresh TVK - Political Office",
-          "description": "Constituency office of S.M.P Suresh TVK in Velachery, Chennai.",
+          "description": "Constituency office of S.M.P Suresh TVK in Vyasarpadi, Chennai.",
           "url": "https://www.prasannatvk.com/contact",
-          "telephone": "+91-9884770108",
+          "telephone": "+91-8939631563, +91-86810576282",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "No 27, 100 Feet Rd, Taramani Link Road, Velachery",
+            "streetAddress": "Sathiya Moorthy Nagar, Vyasarpadi",
             "addressLocality": "Chennai",
             "addressRegion": "Tamil Nadu",
-            "postalCode": "600042"
+            "postalCode": "600039"
           }
         }}
       />
@@ -132,7 +132,7 @@ export const Contact: React.FC = () => {
                   Contact <span className="text-tvk-red">Office</span>
                 </h1>
                 <p className="text-base text-tvk-dark/70 leading-relaxed font-sans">
-                  Have questions, grievances or want to volunteer? Reach out to S.M.P Suresh's headquarters office through any of the channels below.
+                  Have questions, grievances or want to volunteer? Reach out to <strong className="font-bold text-tvk-dark">S.M.P.suresh</strong>'s headquarters office through any of the channels below.
                 </p>
               </div>
 
@@ -152,7 +152,7 @@ export const Contact: React.FC = () => {
                     <div>
                       <h3 className="font-bold text-tvk-dark mb-1 font-display">Main Office</h3>
                       <p className="text-sm text-tvk-dark/70 leading-relaxed font-sans mb-3">
-                        No 27, 100 Feet Rd, Taramani Link Road, Velachery, Chennai, Tamil Nadu 600042
+                        Sathiya Moorthy Nagar, Vyasarpadi, Chennai, Tamil Nadu 600039
                       </p>
                       <span className="text-xs font-bold text-tvk-red inline-flex items-center gap-1 group-hover:underline">
                         Open in Google Maps
@@ -163,23 +163,32 @@ export const Contact: React.FC = () => {
                 </a>
 
                 {/* Helpline Call Card */}
-                <a 
-                  href="tel:+919884770108"
-                  className="block p-6 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-tvk-red/20 transition-all group"
-                >
+                <div className="p-6 bg-white rounded-2xl border border-gray-100 shadow-sm hover:border-tvk-red/20 transition-all group space-y-4">
                   <div className="flex gap-4 items-start">
-                    <div className="w-10 h-10 bg-tvk-red/10 rounded-xl flex items-center justify-center shrink-0 text-tvk-red group-hover:bg-tvk-red group-hover:text-white transition-colors">
+                    <div className="w-10 h-10 bg-tvk-red/10 rounded-xl flex items-center justify-center shrink-0 text-tvk-red">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-tvk-dark mb-1 font-display">Helpline Number</h3>
-                      <p className="text-lg font-black text-tvk-red mb-1 font-mono">
-                        +91 9884770108
-                      </p>
+                      <h3 className="font-bold text-tvk-dark mb-1 font-display">Helpline Numbers</h3>
                       <p className="text-xs text-tvk-dark/50 font-semibold uppercase">Click to call constituency cell</p>
                     </div>
                   </div>
-                </a>
+                  
+                  <div className="flex flex-col gap-2.5 pl-14">
+                    <a 
+                      href="tel:+918939631563"
+                      className="text-lg font-black text-tvk-red hover:underline font-mono flex items-center gap-1.5 w-fit"
+                    >
+                      +91 89396 31563
+                    </a>
+                    <a 
+                      href="tel:+9186810576282"
+                      className="text-lg font-black text-tvk-red hover:underline font-mono flex items-center gap-1.5 w-fit"
+                    >
+                      +91 86810 576282
+                    </a>
+                  </div>
+                </div>
 
                 {/* Office Timings Card */}
                 <div className="p-6 bg-tvk-red/5 rounded-2xl border border-tvk-red/10">

@@ -12,7 +12,7 @@ interface SEOProps {
 export const SEO: React.FC<SEOProps> = ({
   title,
   description = "Official website of S.M.P Suresh TVK, politician, TVK member, and founder of Autobourn Cars.",
-  keywords = "S.M.P Suresh TVK, TVK, Thamizhaga Vettri Kazhagam, Autobourn, Autobourn Chennai, Velachery candidate, Chennai politician",
+  keywords = "S.M.P Suresh TVK, TVK, Thamizhaga Vettri Kazhagam, Autobourn, Autobourn Chennai, Chennai politician",
   url = "https://www.prasannatvk.com",
   image = "https://www.prasannatvk.com/assets/prasannatvk-bio.jpeg",
   schema
