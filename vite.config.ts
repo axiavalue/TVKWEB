@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     base: '/TVKWEB/',
+    envPrefix: ['VITE_', 'GEMINI_API_', 'APP_'],
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

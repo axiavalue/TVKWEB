@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ShieldCheck, LineChart, Users, Upload, FileText, CheckCircle, Trash2, HelpCircle, Inbox, Clock, Check } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { PetitionFormData } from '../types';
+import { submitPetition, getPetitions } from '../supabaseService';
 
 interface TrackedPetition {
   id: string;
@@ -13,6 +14,8 @@ interface TrackedPetition {
   timestamp: string;
   status: 'Received' | 'Indexed' | 'Under Investigation' | 'Resolution Scheduled';
   fileNames: string[];
+  phoneNumber?: string;
+  email?: string;
 }
 
 export const Petition: React.FC = () => {
@@ -35,14 +38,9 @@ export const Petition: React.FC = () => {
   const [history, setHistory] = useState<TrackedPetition[]>([]);
 
   useEffect(() => {
-    const saved = localStorage.getItem('tvk_submitted_petitions');
-    if (saved) {
-      try {
-        setHistory(JSON.parse(saved));
-      } catch (e) {
-        console.error("Failed to restore petition history", e);
-      }
-    }
+    getPetitions()
+      .then(setHistory)
+      .catch(err => console.error("Failed to restore petition history", err));
   }, []);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -120,31 +118,23 @@ export const Petition: React.FC = () => {
 
     // Simulate reliable EmailJS submit or backend dispatch
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-
       const petitionId = `PET-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
       const fileNames = form.mediaFiles.map(f => f.name);
 
-      const newPetition: TrackedPetition = {
+      await submitPetition({
         id: petitionId,
-        fullName: form.fullName,
+        full_name: form.fullName,
+        phone_number: form.phoneNumber,
+        email: form.email,
         locality: form.area,
         title: form.title,
         description: form.description,
-        timestamp: new Date().toLocaleDateString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
-        }),
-        status: 'Received',
-        fileNames
-      };
+        file_names: fileNames,
+        status: 'Received'
+      });
 
-      const revisedHistory = [newPetition, ...history];
-      setHistory(revisedHistory);
-      localStorage.setItem('tvk_submitted_petitions', JSON.stringify(revisedHistory));
+      const updatedHistory = await getPetitions();
+      setHistory(updatedHistory);
 
       setIsSubmitSuccess(true);
       setForm({

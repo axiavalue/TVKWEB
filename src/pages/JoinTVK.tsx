@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ShieldCheck, UserCheck, Sparkles, MapPin, Award, CheckCircle, Trophy, Globe, Activity, Landmark } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { MembershipFormData } from '../types';
+import { enrollMembership, getMemberships } from '../supabaseService';
 
 interface TrackedMembership {
   id: string;
@@ -11,6 +12,12 @@ interface TrackedMembership {
   voterId: string;
   timestamp: string;
   status: 'Pending Verification' | 'Approved' | 'ID Issued';
+  phoneNumber?: string;
+  email?: string;
+  taluk?: string;
+  wardNumber?: string;
+  qualification?: string;
+  reason?: string;
 }
 
 export const JoinTVK: React.FC = () => {
@@ -34,14 +41,9 @@ export const JoinTVK: React.FC = () => {
   const [history, setHistory] = useState<TrackedMembership[]>([]);
 
   useEffect(() => {
-    const saved = localStorage.getItem('tvk_submitted_memberships');
-    if (saved) {
-      try {
-        setHistory(JSON.parse(saved));
-      } catch (e) {
-        console.error("Failed to restore membership history", e);
-      }
-    }
+    getMemberships()
+      .then(setHistory)
+      .catch(e => console.error("Failed to restore membership history", e));
   }, []);
 
   const districtsOfTamilNadu = [
@@ -67,27 +69,24 @@ export const JoinTVK: React.FC = () => {
     setErrorMessage(null);
 
     try {
-      // Simulate real membership processing with loading state
-      await new Promise(resolve => setTimeout(resolve, 1500));
-
       const memberId = `TVK-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
       
-      const newMembership: TrackedMembership = {
+      await enrollMembership({
         id: memberId,
-        fullName: form.fullName,
+        full_name: form.fullName,
+        phone_number: form.phoneNumber,
+        email: form.email,
         district: form.district,
-        voterId: form.voterId,
-        timestamp: new Date().toLocaleDateString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric'
-        }),
+        taluk: form.taluk,
+        ward_number: form.wardNumber,
+        voter_id: form.voterId,
+        qualification: form.qualification,
+        reason: form.reason,
         status: 'Pending Verification'
-      };
+      });
 
-      const revisedHistory = [newMembership, ...history];
+      const revisedHistory = await getMemberships();
       setHistory(revisedHistory);
-      localStorage.setItem('tvk_submitted_memberships', JSON.stringify(revisedHistory));
 
       setIsSubmitSuccess(true);
       setForm({

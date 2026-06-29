@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, Phone, Clock, Mail, CheckCircle, Send, MessageSquare, ArrowRight, HelpCircle } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { ContactFormData } from '../types';
+import { submitMessage, getMessages } from '../supabaseService';
 
 interface TrackedMessage {
   id: string;
@@ -10,6 +11,7 @@ interface TrackedMessage {
   phoneNumber: string;
   message: string;
   timestamp: string;
+  email?: string;
 }
 
 export const Contact: React.FC = () => {
@@ -28,14 +30,9 @@ export const Contact: React.FC = () => {
   const [history, setHistory] = useState<TrackedMessage[]>([]);
 
   useEffect(() => {
-    const saved = localStorage.getItem('tvk_submitted_messages');
-    if (saved) {
-      try {
-        setHistory(JSON.parse(saved));
-      } catch (e) {
-        console.error("Failed to restore message history", e);
-      }
-    }
+    getMessages()
+      .then(setHistory)
+      .catch(e => console.error("Failed to restore message history", e));
   }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -55,28 +52,18 @@ export const Contact: React.FC = () => {
     setErrorMessage(null);
 
     try {
-      // Simulate real SMS/Email message dispatch with loader
-      await new Promise(resolve => setTimeout(resolve, 1200));
-
       const ticketId = `MSG-${Math.floor(1000 + Math.random() * 9000)}`;
       
-      const newMessage: TrackedMessage = {
+      await submitMessage({
         id: ticketId,
-        fullName: form.fullName,
-        phoneNumber: form.phoneNumber,
-        message: form.message,
-        timestamp: new Date().toLocaleDateString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
-        })
-      };
+        full_name: form.fullName,
+        phone_number: form.phoneNumber,
+        email: form.email,
+        message: form.message
+      });
 
-      const revisedHistory = [newMessage, ...history];
+      const revisedHistory = await getMessages();
       setHistory(revisedHistory);
-      localStorage.setItem('tvk_submitted_messages', JSON.stringify(revisedHistory));
 
       setIsSubmitSuccess(true);
       setForm({

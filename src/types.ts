@@ -64,7 +64,7 @@ export interface ContactFormData {
   message: string;
 }
 
-export type PageRoute = '/' | '/biography' | '/services' | '/petition' | '/contact';
+export type PageRoute = '/' | '/biography' | '/services' | '/petition' | '/contact' | '/admin' | '/Admin' | '/Admine';
 
 export interface NavItem {
   name: string;

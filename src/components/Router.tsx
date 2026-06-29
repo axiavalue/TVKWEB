@@ -7,20 +7,31 @@ interface RouterContextType {
 }
 
 const RouterContext = createContext<RouterContextType | undefined>(undefined);
-
 export const RouterProvider = ({ children }: { children: ReactNode }) => {
   const [currentPath, setCurrentPath] = useState<PageRoute>(() => {
-    const path = window.location.pathname as PageRoute;
-    const validPaths: PageRoute[] = ['/', '/biography', '/services', '/petition', '/contact'];
-    return validPaths.includes(path) ? path : '/';
+    let path = window.location.pathname;
+    if (path.startsWith('/TVKWEB')) {
+      path = path.slice('/TVKWEB'.length);
+    }
+    if (path === '') {
+      path = '/';
+    }
+    const validPaths: PageRoute[] = ['/', '/biography', '/services', '/petition', '/contact', '/admin', '/Admin', '/Admine'];
+    return validPaths.includes(path as PageRoute) ? (path as PageRoute) : '/';
   });
 
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname as PageRoute;
-      const validPaths: PageRoute[] = ['/', '/biography', '/services', '/petition', '/contact'];
-      if (validPaths.includes(path)) {
-        setCurrentPath(path);
+      let path = window.location.pathname;
+      if (path.startsWith('/TVKWEB')) {
+        path = path.slice('/TVKWEB'.length);
+      }
+      if (path === '') {
+        path = '/';
+      }
+      const validPaths: PageRoute[] = ['/', '/biography', '/services', '/petition', '/contact', '/admin', '/Admin', '/Admine'];
+      if (validPaths.includes(path as PageRoute)) {
+        setCurrentPath(path as PageRoute);
       } else {
         setCurrentPath('/');
       }
