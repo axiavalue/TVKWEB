@@ -8,3 +8,13 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+
+// Dismiss the HTML loading screen once React has mounted
+const loader = document.getElementById('tvk-loader');
+if (loader) {
+  // Small delay so the first React frame is visible before fade
+  setTimeout(() => {
+    loader.classList.add('hidden');
+    setTimeout(() => loader.remove(), 450);
+  }, 100);
+}

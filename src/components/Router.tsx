@@ -41,8 +41,11 @@ export const RouterProvider = ({ children }: { children: ReactNode }) => {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  const BASE = '/TVKWEB';
+
   const navigate = (path: PageRoute) => {
-    window.history.pushState(null, '', path);
+    // Always push the full base-prefixed URL so GitHub Pages sees the correct path
+    window.history.pushState(null, '', `${BASE}${path === '/' ? '' : path}`);
     setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -95,7 +98,7 @@ export const Link = ({
   return (
     <a
       id={id}
-      href={to}
+      href={`/TVKWEB${to === '/' ? '' : to}`}
       onClick={handleClick}
       className={`${className || ''} ${isActive && activeClassName ? activeClassName : ''}`}
       {...rest}
